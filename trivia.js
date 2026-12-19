@@ -1,0 +1,153 @@
+// 잡지식: 과학·심리학·설득·경제학·법학·국제법 (vocab2.js 다음에 불러옴)
+// 법률 글은 일반 상식 수준의 정보이며 법률 자문이 아니다.
+window.ACCOUNTS.push(
+  ["Mind Hacks 🧠", "mind_hacks", "#7b2cbf", 1],        // 69 심리학·다크 심리학
+  ["Persuasion Lab", "persuasion_lab", "#e85d04", 0],     // 70 설득의 심리학
+  ["Econ in 140", "econ140", "#2a9d8f", 1],               // 71 경제학
+  ["Law Bites ⚖️", "law_bites", "#3d405b", 1],            // 72 법학
+  ["Science Facts 🔬", "sci_facts", "#0081a7", 1],        // 73 과학
+  ["Int'l Law Notes 🌐", "intl_law_notes", "#1d3557", 0]  // 74 국제법
+);
+Object.assign(window.BIOS, {
+  "mind_hacks": ["Psychology in 140 characters. Biases, habits, and how to spot manipulation. 🚩", 2018, 2],
+  "persuasion_lab": ["How persuasion works, so you can use it well and resist it when you need to.", 2020, 6],
+  "econ140": ["Economics without the boring parts. Opportunity cost of reading this bio: 3 seconds.", 2016, 11],
+  "law_bites": ["Fun legal concepts explained simply. General info only, not legal advice. ⚖️", 2019, 4],
+  "sci_facts": ["Weird, true science facts. Fact-checked, nerdy, and fun. 🔬", 2015, 8],
+  "intl_law_notes": ["The sea, space, embassies, and treaties: international law in small bites. 🌐", 2021, 1]
+});
+
+window.TRIVIA_DICT = {
+  "confirmation bias": ["명", "확증 편향 (믿는 것을 뒷받침하는 정보만 보려는 경향)"],
+  "cognitive dissonance": ["명", "인지 부조화 (생각과 행동이 어긋날 때의 불편함)"],
+  "placebo effect": ["명", "위약 효과, 플라세보 효과"],
+  "mere exposure effect": ["명", "단순 노출 효과 (자주 볼수록 호감이 생김)"],
+  "anchoring": ["명", "기준점 효과, 앵커링 (처음 본 숫자가 판단을 좌우함)"],
+  "learned helplessness": ["명", "학습된 무기력"],
+  "spotlight effect": ["명", "스포트라이트 효과 (남들이 나를 주목한다고 과하게 믿음)"],
+  "bystander effect": ["명", "방관자 효과 (사람이 많을수록 돕지 않게 되는 현상)"],
+  "peak-end rule": ["명", "피크엔드 법칙 (절정과 끝으로 경험 전체를 평가함)"],
+  "gaslighting": ["명", "가스라이팅 (상대가 자기 기억·판단을 의심하게 만드는 조종)"],
+  "manipulation": ["명", "조종, 조작"],
+  "red flag": ["명", "위험 신호, 경고 신호"],
+  "reciprocity": ["명", "상호성, 호혜성 (받으면 갚고 싶어지는 심리)"],
+  "scarcity": ["명", "희소성"],
+  "social proof": ["명", "사회적 증거 (다른 사람들이 하면 옳다고 느끼는 경향)"],
+  "framing": ["명", "프레이밍 (같은 사실도 표현 방식에 따라 다르게 받아들임)"],
+  "foot-in-the-door technique": ["명", "문간에 발 들여놓기 기법 (작은 부탁 뒤 큰 부탁)"],
+  "opportunity cost": ["명", "기회비용"],
+  "sunk cost": ["명", "매몰 비용 (이미 써서 되찾을 수 없는 비용)"],
+  "inflation": ["명", "인플레이션, 물가 상승"],
+  "comparative advantage": ["명", "비교 우위"],
+  "diminishing returns": ["명", "수확 체감 (투입을 늘릴수록 추가 효과가 줄어듦)"],
+  "loss aversion": ["명", "손실 회피 (같은 크기라도 손실을 더 크게 느낌)"],
+  "moral hazard": ["명", "도덕적 해이"],
+  "compound interest": ["명", "복리"],
+  "elasticity": ["명", "탄력성 (가격 변화에 수요가 얼마나 반응하는가)"],
+  "tragedy of the commons": ["명", "공유지의 비극"],
+  "presumption of innocence": ["명", "무죄 추정의 원칙"],
+  "statute of limitations": ["명", "공소시효, 소멸시효"],
+  "double jeopardy": ["명", "이중 처벌 (같은 죄로 두 번 재판받는 것), 일사부재리"],
+  "plaintiff": ["명", "원고 (소송을 제기한 사람)"],
+  "defendant": ["명", "피고, 피고인"],
+  "precedent": ["명", "판례, 선례"],
+  "jurisdiction": ["명", "관할권, 재판권"],
+  "verdict": ["명", "평결, 판결"],
+  "copyright": ["명", "저작권"],
+  "trademark": ["명", "상표"],
+  "treaty": ["명", "조약"],
+  "ratify": ["동", "(조약을) 비준하다"],
+  "sovereignty": ["명", "주권"],
+  "exclusive economic zone": ["명", "배타적 경제 수역 (EEZ)"],
+  "nautical mile": ["명", "해리 (약 1.852km)"],
+  "diplomatic immunity": ["명", "외교관 면책 특권"],
+  "persona non grata": ["명", "기피 인물 (외교관 수용 거부)"],
+  "inviolable": ["형", "불가침의, 침범할 수 없는"],
+  "celestial": ["형", "천체의, 하늘의"],
+  "radioactive": ["형", "방사성의"],
+  "neutron star": ["명", "중성자별"]
+};
+
+// [계정, "영문", "한국어", 분야(psy 심리학, dark 다크 심리학, pers 설득, econ 경제학, law 법학, intl 국제법, sci 과학)]
+window.TRIVIA_POSTS = [
+  // 심리학
+  [69,"{Confirmation bias|confirmation bias}: we notice evidence that agrees with us and ignore the rest. Your feed is built on it 📱","확증 편향: 우리는 내 생각과 맞는 증거만 보고 나머지는 무시한다. 당신의 피드가 바로 그 위에 만들어져 있다 📱","psy"],
+  [69,"{Cognitive dissonance|cognitive dissonance}: the discomfort of holding two clashing beliefs. We often change the belief, not the behavior 😬","인지 부조화: 서로 충돌하는 두 생각을 품을 때의 불편함. 우리는 흔히 행동 대신 생각을 바꾼다 😬","psy"],
+  [69,"The {placebo effect|placebo effect} is real: simply expecting to feel better can change how you feel. 💊✨","위약 효과는 실제로 있다. 나아질 거라고 기대하는 것만으로도 느낌이 달라질 수 있다. 💊✨","psy"],
+  [69,"The {spotlight effect|spotlight effect}: you think everyone noticed your awkward moment. They didn't. They're busy worrying about theirs 🔦","스포트라이트 효과: 모두가 내 민망한 순간을 봤다고 생각하지만, 아니다. 다들 자기 걱정하느라 바쁘다 🔦","psy"],
+  [69,"Zeigarnik effect: unfinished tasks stick in memory more than finished ones. That's why cliffhangers work so well 📺","자이가르닉 효과: 끝내지 못한 일이 끝낸 일보다 더 오래 기억에 남는다. 그래서 '다음 화에 계속'이 잘 먹힌다 📺","psy"],
+  [69,"The {mere exposure effect|mere exposure effect}: the more often you see something, the more you tend to like it. Hello, ads 👋","단순 노출 효과: 무언가를 자주 볼수록 좋아하게 되는 경향이 있다. 안녕, 광고들 👋","psy"],
+  [69,"{Anchoring|anchoring}: the first number you see shapes your judgment. '$500, now $199!' suddenly feels like a deal 🏷️","앵커링: 처음 본 숫자가 판단을 좌우한다. '500달러에서 199달러로!'가 갑자기 싸게 느껴진다 🏷️","psy"],
+  [69,"Decision fatigue: after making many choices, our decisions get worse. Some people wear the same outfit daily to avoid it 👕","결정 피로: 선택을 많이 하고 나면 판단의 질이 떨어진다. 그래서 매일 같은 옷을 입는 사람도 있다 👕","psy"],
+  [69,"{Learned helplessness|learned helplessness}: after repeated failure, people may stop trying even when success becomes possible. Small wins break the cycle 💪","학습된 무기력: 실패가 반복되면 성공할 수 있게 된 뒤에도 시도를 멈출 수 있다. 작은 성공이 그 고리를 끊는다 💪","psy"],
+  [69,"The {bystander effect|bystander effect}: in a crowd, each person is less likely to help. Need help? Point to ONE person and ask 🫵","방관자 효과: 사람이 많을수록 각자가 도울 가능성이 줄어든다. 도움이 필요하면 한 사람을 지목해서 부탁하자 🫵","psy"],
+  [69,"The {peak-end rule|peak-end rule}: we judge an experience mostly by its best (or worst) moment and its ending 🎢","피크엔드 법칙: 우리는 경험을 주로 가장 좋았던(또는 나빴던) 순간과 마지막으로 평가한다 🎢","psy"],
+  // 다크 심리학 (알아차리고 막기)
+  [69,"Dark psychology 101 🚩 {gaslighting|gaslighting}: making someone doubt their own memory or perception. Trust records, not just words.","다크 심리학 기초 🚩 가스라이팅: 상대가 자기 기억과 판단을 의심하게 만드는 것. 말보다 기록을 믿자.","dark"],
+  [69,"{Red flag|red flag} 🚩 love bombing: a flood of flattery and gifts early on to build fast dependence. Healthy affection doesn't rush you.","위험 신호 🚩 러브바밍: 초반에 칭찬과 선물을 쏟아부어 빠르게 의존하게 만든다. 건강한 애정은 서두르게 하지 않는다.","dark"],
+  [69,"🚩 Guilt-tripping: 'after all I've done for you...' Kindness that comes with a bill isn't kindness.","🚩 죄책감 유발: '내가 너한테 해 준 게 얼만데...' 청구서가 따라오는 친절은 친절이 아니다.","dark"],
+  [69,"🚩 Moving the goalposts: whatever you achieve, the standard suddenly changes. You can't win a game with no fixed rules.","🚩 골대 옮기기: 무엇을 해내든 기준이 갑자기 바뀐다. 규칙이 정해지지 않은 게임은 이길 수 없다.","dark"],
+  [69,"🚩 The silent treatment used as punishment is a control tactic, not a 'cool-down'. Naming it helps you see it.","🚩 벌주듯 하는 침묵은 '진정할 시간'이 아니라 통제 수법이다. 이름을 붙이면 보이기 시작한다.","dark"],
+  [69,"How to resist {manipulation|manipulation}: slow down, ask 'what do they gain?', and never decide under fake urgency ⏳","조종에 대처하는 법: 속도를 늦추고, '저 사람이 얻는 게 뭘까?' 묻고, 가짜 긴박감 속에서 결정하지 말자 ⏳","dark"],
+  // 설득의 심리학
+  [70,"Cialdini's 6 principles of persuasion: {reciprocity|reciprocity}, commitment, {social proof|social proof}, authority, liking, {scarcity|scarcity}. He later added a 7th: unity 🧲","치알디니의 설득 6원칙: 상호성, 일관성(약속), 사회적 증거, 권위, 호감, 희소성. 나중에 7번째로 '연대감'을 더했다 🧲","pers"],
+  [70,"{Reciprocity|reciprocity}: free samples work because we feel we owe something back 🍪","상호성: 무료 샘플이 통하는 건 뭔가 갚아야 할 것 같은 기분이 들어서다 🍪","pers"],
+  [70,"{Scarcity|scarcity}: 'only 2 left!' makes things feel more valuable. Pause before you hit buy 🛒","희소성: '2개 남음!'은 물건을 더 가치 있어 보이게 한다. 구매 버튼 누르기 전에 잠깐 멈추자 🛒","pers"],
+  [70,"{Social proof|social proof}: if everyone's doing it, it feels right. That's why reviews and 'bestseller' labels work so well ⭐","사회적 증거: 모두가 하면 옳아 보인다. 그래서 리뷰와 '베스트셀러' 딱지가 잘 먹힌다 ⭐","pers"],
+  [70,"The {foot-in-the-door technique|foot-in-the-door technique}: ask for something small first, then something bigger. People like to stay consistent 🚪","문간에 발 들여놓기: 먼저 작은 부탁을 하고 그다음 큰 부탁을 한다. 사람은 일관성을 유지하고 싶어 한다 🚪","pers"],
+  [70,"Door-in-the-face: ask for something huge, get refused, then ask for what you really wanted. Suddenly it sounds reasonable 😏","면전에서 문 닫기: 아주 큰 부탁으로 거절당한 뒤, 진짜 원하던 걸 부탁한다. 갑자기 합리적으로 들린다 😏","pers"],
+  [70,"{Framing|framing}: '90% survival rate' vs '10% death rate'. Same fact, very different reactions.","프레이밍: '생존율 90%'와 '사망률 10%'. 같은 사실인데 반응은 전혀 다르다.","pers"],
+  [70,"Authority bias: a lab coat makes advice feel more {credible|credible} 🥼 Check the evidence, not the outfit.","권위 편향: 실험복만 입어도 조언이 더 믿음직해 보인다 🥼 옷 말고 증거를 확인하자.","pers"],
+  [70,"Persuasion tip: give a reason. Studies found people agree more when a request includes 'because', even a weak one 🙋","설득 팁: 이유를 붙이자. 부탁에 '왜냐하면'만 들어가도, 이유가 약하더라도 더 잘 들어준다는 연구가 있다 🙋","pers"],
+  // 경제학
+  [71,"{Opportunity cost|opportunity cost}: the value of what you give up. A Netflix night costs you... 2 hours of studying 📺📚","기회비용: 포기한 것의 가치. 넷플릭스 보는 밤의 대가는... 공부 2시간 📺📚","econ"],
+  [71,"The {sunk cost|sunk cost} fallacy: sticking with something only because you've already invested in it. Leave the bad movie 🎬🚪","매몰 비용의 오류: 이미 투자했다는 이유만으로 계속하는 것. 재미없는 영화는 나가자 🎬🚪","econ"],
+  [71,"{Inflation|inflation} means your money buys less over time. That coffee was cheaper five years ago ☕📈","인플레이션은 시간이 지날수록 같은 돈으로 덜 사게 된다는 뜻이다. 그 커피도 5년 전엔 더 쌌다 ☕📈","econ"],
+  [71,"{Comparative advantage|comparative advantage}: even if one country is better at everything, both can gain by specializing and trading 🌍","비교 우위: 한 나라가 모든 것을 더 잘하더라도, 각자 특화해 교역하면 양쪽 다 이득을 볼 수 있다 🌍","econ"],
+  [71,"Supply and demand in one tweet: when something is scarce and wanted, the price goes up. Concert tickets 🎫📈","한 줄 수요와 공급: 귀한데 원하는 사람이 많으면 가격이 오른다. 콘서트 티켓 🎫📈","econ"],
+  [71,"A Giffen good is rare: when its price rises, people buy MORE because they can no longer afford pricier options.","기펜재는 드물다. 가격이 오르면 더 비싼 대안을 살 여유가 없어져 오히려 더 많이 산다.","econ"],
+  [71,"{Diminishing returns|diminishing returns}: your 1st hour of study helps a lot; your 10th hour that day, much less 📉","수확 체감: 공부 첫 1시간은 효과가 크지만, 그날 10번째 시간은 훨씬 덜하다 📉","econ"],
+  [71,"The {tragedy of the commons|tragedy of the commons}: shared resources get overused because each person gains on their own. Fisheries, parks, office fridges 🐟","공유지의 비극: 각자 이득을 보니 공유 자원이 남용된다. 어장, 공원, 사무실 냉장고 🐟","econ"],
+  [71,"Price {elasticity|elasticity}: if a small price rise makes people buy much less, demand is elastic. Salt? Very inelastic 🧂","가격 탄력성: 가격이 조금 올랐는데 구매가 크게 줄면 수요가 탄력적이다. 소금? 매우 비탄력적 🧂","econ"],
+  [71,"GDP measures output, not happiness. Cleaning up after a hurricane can raise GDP 🌀📊","GDP는 행복이 아니라 생산량을 잰다. 허리케인 피해 복구도 GDP를 올릴 수 있다 🌀📊","econ"],
+  [71,"{Loss aversion|loss aversion}: losing $10 feels worse than finding $10 feels good. That's why 'don't miss out!' works 😬","손실 회피: 10달러를 잃는 고통이 10달러를 줍는 기쁨보다 크다. 그래서 '놓치지 마세요!'가 통한다 😬","econ"],
+  [71,"{Compound interest|compound interest}: earning interest on your interest. Time is the secret ingredient ⏳💰","복리: 이자에 또 이자가 붙는 것. 비결은 시간이다 ⏳💰","econ"],
+  [71,"{Moral hazard|moral hazard}: when someone is protected from the cost of a risk, they may take bigger risks.","도덕적 해이: 위험의 대가로부터 보호받는 사람은 더 큰 위험을 감수할 수 있다.","econ"],
+  // 법학
+  [72,"{Presumption of innocence|presumption of innocence}: in criminal cases, the prosecution must prove guilt; the accused doesn't have to prove innocence ⚖️","무죄 추정: 형사 사건에서 유죄는 검찰이 입증해야 하고, 피고인이 무죄를 입증할 필요는 없다 ⚖️","law"],
+  [72,"{Statute of limitations|statute of limitations}: a time limit for bringing a case. For some serious crimes there's none, depending on the country ⏳","공소시효: 사건을 제기할 수 있는 기한. 나라에 따라 일부 중대 범죄엔 시효가 없다 ⏳","law"],
+  [72,"{Double jeopardy|double jeopardy}: many legal systems bar trying someone twice for the same offense after a final judgment.","일사부재리: 많은 법체계에서 확정 판결 후 같은 범죄로 다시 재판하는 것을 금지한다.","law"],
+  [72,"In common law, a contract usually needs an offer, acceptance, and consideration (something of value exchanged) 📝","영미법에서 계약은 보통 청약, 승낙, 약인(가치 있는 것의 교환)이 필요하다 📝","law"],
+  [72,"{Plaintiff|plaintiff} = the one who sues. {Defendant|defendant} = the one being sued or accused. 🧑‍⚖️","원고 = 소송을 제기한 사람. 피고 = 소송을 당하거나 기소된 사람. 🧑‍⚖️","law"],
+  [72,"{Precedent|precedent}: in common law systems, past court decisions guide future ones. Civil law systems rely more on written codes 📚","판례: 영미법 체계에선 과거 판결이 이후 판결의 기준이 된다. 대륙법 체계는 성문 법전에 더 의존한다 📚","law"],
+  [72,"'Beyond a reasonable doubt' (criminal cases) is a higher bar than 'preponderance of the evidence' (most US civil cases).","'합리적 의심의 여지가 없는 증명'(형사)은 '증거의 우월'(미국 민사 대부분)보다 훨씬 높은 기준이다.","law"],
+  [72,"{Jurisdiction|jurisdiction}: which court has the power to hear a case. Location, subject, and the people involved all matter.","관할권: 어느 법원이 사건을 심리할 권한이 있는가. 장소, 사건 종류, 당사자가 모두 중요하다.","law"],
+  [72,"Fun fact: in many countries, a verbal agreement can be a {binding|binding} contract. Proving it is the hard part 🤝","재미있는 사실: 많은 나라에서 구두 합의도 구속력 있는 계약이 될 수 있다. 입증이 어려울 뿐 🤝","law"],
+  [72,"A {verdict|verdict} decides guilt or {liability|liability}. Many legal dramas skip how long that takes 📺⚖️","평결은 유죄나 책임 여부를 정한다. 법정 드라마는 그게 얼마나 오래 걸리는지 생략하곤 한다 📺⚖️","law"],
+  [72,"{Copyright|copyright} protects expression, not ideas. You can't own 'a wizard school', only your specific story ✍️","저작권은 아이디어가 아니라 표현을 보호한다. '마법 학교'라는 아이디어가 아니라 당신만의 이야기만 보호된다 ✍️","law"],
+  [72,"{Trademarks|trademark} protect brand names and logos, {patents|patent} protect inventions, copyright protects creative works ™️📜","상표는 브랜드 이름과 로고를, 특허는 발명을, 저작권은 창작물을 보호한다 ™️📜","law"],
+  // 국제법
+  [74,"Under UNCLOS, a coastal state's territorial sea extends up to 12 {nautical miles|nautical mile} from its baseline 🌊","유엔해양법협약에 따라 연안국의 영해는 기선에서 최대 12해리까지다 🌊","intl"],
+  [74,"{Exclusive economic zone|exclusive economic zone}: up to 200 nautical miles, giving a state rights over fishing and natural resources 🐟⛽","배타적 경제 수역: 최대 200해리까지, 어업과 천연자원에 대한 권리를 준다 🐟⛽","intl"],
+  [74,"Beyond national waters lie the high seas, open to all states for navigation under international rules 🚢","각국 수역 너머의 공해는 국제 규칙에 따라 모든 국가에 항행이 열려 있다 🚢","intl"],
+  [74,"{Diplomatic immunity|diplomatic immunity} comes from the 1961 Vienna Convention. Diplomats usually can't be prosecuted by the host state, but can be expelled 🏛️","외교관 면책 특권은 1961년 비엔나 협약에서 나온다. 외교관은 대개 주재국에서 기소되지 않지만 추방될 수는 있다 🏛️","intl"],
+  [74,"{Persona non grata|persona non grata}: a host country can declare a diplomat unwelcome at any time, without giving a reason 🚪","기피 인물: 주재국은 언제든 이유를 밝히지 않고 외교관을 받아들일 수 없다고 선언할 수 있다 🚪","intl"],
+  [74,"The 1967 Outer Space Treaty says no country can claim the Moon or other {celestial|celestial} bodies 🌕🚫","1967년 우주 조약은 어떤 나라도 달이나 다른 천체를 자기 땅이라고 주장할 수 없다고 정한다 🌕🚫","intl"],
+  [74,"The Antarctic {Treaty|treaty} (1959) sets Antarctica aside for peaceful use and scientific research 🐧🔬","남극 조약(1959)은 남극을 평화적 이용과 과학 연구를 위해 남겨 둔다 🐧🔬","intl"],
+  [74,"Embassies aren't foreign territory, but their premises are {inviolable|inviolable}: the host country can't enter without permission 🏛️","대사관은 외국 영토가 아니지만 그 공관은 불가침이다. 주재국도 허락 없이는 들어갈 수 없다 🏛️","intl"],
+  [74,"Signing a treaty and agreeing to be bound are different steps. Many states must {ratify|ratify} it first ✍️","조약에 서명하는 것과 구속받기로 동의하는 것은 다른 단계다. 많은 나라는 먼저 비준을 거쳐야 한다 ✍️","intl"],
+  [74,"{Sovereignty|sovereignty}: a state's authority over its own territory. International law treats states as equal sovereigns.","주권: 국가가 자기 영토에 대해 갖는 권한. 국제법은 국가들을 동등한 주권자로 본다.","intl"],
+  [74,"Pacta sunt servanda: 'agreements must be kept.' It's a core principle of treaty law 🤝","약속은 지켜져야 한다(pacta sunt servanda). 조약법의 핵심 원칙이다 🤝","intl"],
+  // 과학 잡지식
+  [73,"Octopuses have three hearts and blue blood 🐙💙","문어는 심장이 세 개이고 피가 파랗다 🐙💙","sci"],
+  [73,"Honey can last for thousands of years; edible honey has reportedly been found in ancient Egyptian tombs 🍯","꿀은 수천 년도 간다. 고대 이집트 무덤에서 먹을 수 있는 꿀이 발견됐다는 이야기도 있다 🍯","sci"],
+  [73,"Bananas are slightly {radioactive|radioactive} because of potassium-40. You'd need an absurd number for it to matter 🍌☢️","바나나는 칼륨-40 때문에 약간 방사성이 있다. 문제가 되려면 말도 안 되게 많이 먹어야 한다 🍌☢️","sci"],
+  [73,"A day on Venus (one full rotation) is longer than its year 🪐","금성의 하루(한 번 자전)는 금성의 1년보다 길다 🪐","sci"],
+  [73,"Your brain is about 2% of your body weight but uses roughly 20% of your energy 🧠⚡","뇌는 체중의 약 2%지만 에너지의 약 20%를 쓴다 🧠⚡","sci"],
+  [73,"Sound travels about four times faster in water than in air 🌊🔊","소리는 공기보다 물속에서 약 4배 빠르게 전달된다 🌊🔊","sci"],
+  [73,"Sharks appeared before trees did. They've been around for over 400 million years 🦈🌳","상어는 나무보다 먼저 나타났다. 4억 년 넘게 살아왔다 🦈🌳","sci"],
+  [73,"Hot water can sometimes freeze faster than cold water. It's called the Mpemba effect, and scientists still debate why ❄️","뜨거운 물이 찬물보다 빨리 얼 때가 있다. 음펨바 효과라고 하는데, 이유는 아직도 논쟁 중이다 ❄️","sci"],
+  [73,"Sunlight takes about 8 minutes and 20 seconds to reach Earth. You're always seeing the past ☀️","햇빛이 지구에 닿는 데 약 8분 20초가 걸린다. 우리는 늘 과거를 보고 있는 셈이다 ☀️","sci"],
+  [73,"A teaspoon of {neutron star|neutron star} material would weigh billions of tons on Earth ⭐","중성자별 물질 한 티스푼은 지구에서 수십억 톤이 나간다 ⭐","sci"],
+  [73,"Wombats produce cube-shaped poop. Nature is weird 🟫😂","웜뱃은 정육면체 모양 똥을 싼다. 자연은 이상하다 🟫😂","sci"]
+];
