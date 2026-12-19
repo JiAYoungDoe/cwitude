@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Cwitude</title>
-<meta name="claude:search" content="Cwitude: 트위터와 비슷한 피드 형식(작성자 프로필, 다른 사용자의 답글과 리포스트 버튼을 길게 눌러 보는 인용, IT 개발자 글, 자격증 기출 유형 연습 문제, 무선통신(포네틱 코드·모스 부호) 글, 이모지 섞인 재미있는 글, 직접 영어 글을 쓰면 단어를 자동으로 찾아 주는 글쓰기 기능 포함)의 토익 900점·GRE·편입 대비 영어 단어장 웹앱. 청록색(#00AEDD) 테마. 단어 퀴즈 투표, 유머 글, 고양이·게임 같은 일상 잡담 글이 중간중간 섞여 나온다. 위로 당겨 새로고침하면 랜덤 비즈니스 영어 문장이 새 게시물로 올라오고, 아래로 스크롤하면 끝없이 이어진다. 파란색 단어를 누르면 뜻·품사·발음 시트가 열리고 단어장에 저장할 수 있다. 오프라인에서도 동작하는 PWA.">
+<meta name="claude:search" content="Cwitude: 트위터와 비슷한 피드 형식(작성자 프로필, 다른 사용자의 답글과 리포스트 버튼을 길게 눌러 보는 인용, IT 개발자 글, 자격증 기출 유형 연습 문제, 무선통신(포네틱 코드·모스 부호) 글, 이모지 섞인 재미있는 글, 가상의 아이돌·애니·소설 팬 트윗, 토플 학술 어휘, 심리학·다크 심리학·설득·경제·법학·국제법·과학·의학 분야별 잡지식 필터, 직접 영어 글을 쓰면 단어를 자동으로 찾아 주는 글쓰기 기능 포함)의 토익 900점·GRE·편입 대비 영어 단어장 웹앱. 청록색(#00AEDD) 테마. 단어 퀴즈 투표, 유머 글, 고양이·게임 같은 일상 잡담 글이 중간중간 섞여 나온다. 위로 당겨 새로고침하면 랜덤 비즈니스 영어 문장이 새 게시물로 올라오고, 아래로 스크롤하면 끝없이 이어진다. 파란색 단어를 누르면 뜻·품사·발음 시트가 열리고 단어장에 저장할 수 있다. 오프라인에서도 동작하는 PWA.">
 <meta name="theme-color" content="#00AEDD">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -50,7 +50,7 @@ header{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 8
     <button role="tab" id="t-feed" aria-selected="true">추천</button>
     <button role="tab" id="t-book" aria-selected="false">내 단어장 <span id="cnt"></span></button>
   </div>
-  <div class="chips" id="chips"><button data-m="all">전체</button><button data-m="t">토익</button><button data-m="g">GRE</button><button data-m="p">편입</button><button data-m="d">IT</button><button data-m="e">자격증</button><button data-m="r">무선</button></div>
+  <div class="chips" id="chips"><button data-m="all">전체</button><button data-m="t">토익</button><button data-m="f">토플</button><button data-m="g">GRE</button><button data-m="p">편입</button><button data-m="d">IT</button><button data-m="e">자격증</button><button data-m="r">무선</button><button data-m="psy">심리학</button><button data-m="dark">다크 심리학</button><button data-m="pers">설득</button><button data-m="econ">경제</button><button data-m="law">법학</button><button data-m="intl">국제법</button><button data-m="sci">과학</button><button data-m="med">의학</button></div>
 </header>
 
 <style>
@@ -61,8 +61,8 @@ header{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 8
 .spin{width:22px;height:22px;border:3px solid color-mix(in srgb,var(--brand) 25%,transparent);border-top-color:var(--brand);border-radius:50%;animation:sp .7s linear infinite}
 @keyframes sp{to{transform:rotate(360deg)}}
 #newpill{position:fixed;top:calc(170px + env(safe-area-inset-top));left:50%;transform:translate(-50%,-20px);opacity:0;pointer-events:none;background:var(--brand);color:var(--onb);font-weight:800;border-radius:999px;padding:8px 16px;box-shadow:0 4px 14px rgb(0 0 0/.2);transition:.25s;z-index:9}
-#newpill.on{transform:translate(-50%,0);opacity:1;pointer-events:auto}
-#newpill.on.up{transform:translate(-50%,calc(-170px - 100%));opacity:0;pointer-events:none}
+#newpill.on{transform:translate(-50%,0);opacity:1;pointer-events:auto;transition:transform .9s cubic-bezier(.22,.8,.3,1),opacity .7s ease-out}
+#newpill.on.up{transform:translate(-50%,calc(-170px - 100%));opacity:0;pointer-events:none;transition:transform .25s ease-in,opacity .2s ease-in}
 </style>
 <div id="ptr"><div class="in" id="ptrIn"></div></div>
 <button id="newpill">↑ 새 게시물 보기</button>
@@ -97,6 +97,9 @@ header{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 8
 .tag.p{background:light-dark(#e6f6ea,#12301b);color:light-dark(#1f7a3a,#7bd88f)}
 .tag.d{background:light-dark(#eceaff,#211d3d);color:light-dark(#4b3fc4,#a99cff)}
 .tag.r{background:light-dark(#fdf0e1,#33230f);color:light-dark(#a0521b,#f0a868)}
+.tag.f{background:light-dark(#e3f4ea,#10301f);color:light-dark(#1b7a46,#78d9a1)}
+.tag.psy,.tag.dark,.tag.pers,.tag.econ,.tag.law,.tag.intl,.tag.sci{background:light-dark(#f3e8ff,#2b1840);color:light-dark(#7b2cbf,#cfa6f5)}
+.tag.med{background:light-dark(#ffe5e8,#3a1418);color:light-dark(#b3122a,#ff8a98)}
 .tag.t{background:var(--chip);color:var(--blue)}.tag.g{background:light-dark(#f1e8fb,#2a1d3d);color:light-dark(#7b3fc4,#c39bf2)}
 .poll{margin-top:10px;display:grid;gap:8px}
 .opt{position:relative;overflow:hidden;height:38px;border:1.5px solid var(--brand);color:var(--blue);border-radius:12px;font-weight:700;font-size:15px;text-align:center;padding:0 14px}
@@ -302,17 +305,23 @@ nav button.on svg{stroke-width:2.6}
 <script src="cert.js"></script>
 <script src="radio.js"></script>
 <script src="funmore.js"></script>
+<script src="vocab2.js"></script>
+<script src="trivia.js"></script>
+<script src="trivia2.js"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
 try{history.scrollRestoration='manual'}catch(e){}
 const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
-const A=window.ACCOUNTS,TD=window.DICT,GD=window.GRE_DICT||{},CD=window.CASUAL_DICT||{},PD=window.PY_DICT||{},DD=Object.assign({},window.DEV_DICT||{},window.CERT_DICT||{}),RD=window.RADIO_DICT||{};
-const D=Object.assign({},RD,DD,PD,CD,GD,TD);
-const KIND=l=>l in TD?'t':l in GD?'g':l in PD?'p':l in DD?'d':l in RD?'r':'c';
-const TAGN={t:'TOEIC',g:'GRE',p:'편입',d:'IT',r:'무선',c:'일상'};
+const A=window.ACCOUNTS,TD=window.DICT,GD=window.GRE_DICT||{},CD=window.CASUAL_DICT||{},PD=window.PY_DICT||{},DD=Object.assign({},window.DEV_DICT||{},window.CERT_DICT||{}),RD=window.RADIO_DICT||{},FD=window.TOEFL_DICT||{},KD=Object.assign({},window.TRIVIA_DICT||{},window.TRIVIA2_DICT||{});
+// 잡지식 용어는 처음 등장한 글의 분야로 분류
+const TSUBS=new Set(['psy','dark','pers','econ','law','intl','sci','med']),KSUB={};
+[...(window.TRIVIA_POSTS||[]),...(window.TRIVIA2_POSTS||[])].forEach(p=>{for(const m of p[1].matchAll(/\{([^|}]+)\|([^}]+)\}/g))if(m[2] in KD&&!KSUB[m[2]])KSUB[m[2]]=p[3]});
+const D=Object.assign({},KD,FD,RD,DD,PD,CD,GD,TD);
+const KIND=l=>l in TD?'t':l in GD?'g':l in PD?'p':l in FD?'f':l in DD?'d':l in RD?'r':l in KD?(KSUB[l]||'sci'):'c';
+const TAGN={t:'TOEIC',f:'TOEFL',g:'GRE',p:'편입',d:'IT',r:'무선',psy:'심리학',dark:'다크 심리학',pers:'설득',econ:'경제',law:'법학',intl:'국제법',sci:'과학',med:'의학',c:'일상'};
 // 토익 글을 맨 앞에 두어, 예전에 저장한 단어의 글 번호가 그대로 유지되게 함
-const P=[...window.POSTS.map(p=>[...p,'t']),...(window.GRE_POSTS||[]).map(p=>[...p,'g']),...(window.FUN_POSTS||[]).map(p=>[...p,'h']),...(window.CASUAL_POSTS||[]).map(p=>[...p,'c']),...(window.LONG_POSTS||[]).map(([k,a,t,ko])=>[a,t,ko,k]),...(window.PY_POSTS||[]).map(p=>[...p,'p']),...(window.SOCIAL_POSTS||[]).map(p=>[...p,'c']),...(window.DEV_POSTS||[]).map(([a,t,ko,r])=>[a,t,ko,'d',r||null,null]),...(window.SPICY_POSTS||[]).map(([k,a,t,ko,r,q])=>[a,t,ko,k,r||null,q||null]),...(window.CERT_POSTS||[]).map(p=>[...p,'e']),...(window.RADIO_POSTS||[]).map(p=>[...p,'r']),...(window.FUN2_POSTS||[]).map(([k,a,t,ko])=>[a,t,ko,k])];
+const P=[...window.POSTS.map(p=>[...p,'t']),...(window.GRE_POSTS||[]).map(p=>[...p,'g']),...(window.FUN_POSTS||[]).map(p=>[...p,'h']),...(window.CASUAL_POSTS||[]).map(p=>[...p,'c']),...(window.LONG_POSTS||[]).map(([k,a,t,ko])=>[a,t,ko,k]),...(window.PY_POSTS||[]).map(p=>[...p,'p']),...(window.SOCIAL_POSTS||[]).map(p=>[...p,'c']),...(window.DEV_POSTS||[]).map(([a,t,ko,r])=>[a,t,ko,'d',r||null,null]),...(window.SPICY_POSTS||[]).map(([k,a,t,ko,r,q])=>[a,t,ko,k,r||null,q||null]),...(window.CERT_POSTS||[]).map(p=>[...p,'e']),...(window.RADIO_POSTS||[]).map(p=>[...p,'r']),...(window.FUN2_POSTS||[]).map(([k,a,t,ko])=>[a,t,ko,k]),...(window.VOCAB2_POSTS||[]).map(([k,a,t,ko])=>[a,t,ko,k]),...[...(window.TRIVIA_POSTS||[]),...(window.TRIVIA2_POSTS||[])].map(([a,t,ko,sub])=>[a,t,ko,sub])];
 // ---- 내 계정과 내가 쓴 글 ----
 let myName=store.get('t900.myname','나');
 A.push([myName,'me','#00AEDD',0]);const MY_ACC=A.length-1;
@@ -342,7 +351,7 @@ let likes=new Set(store.get('t900.likes',[]));
 let follows=new Set(store.get('t900.follows',[]));
 
 // ---- 셔플 덱: 한 바퀴 다 돌 때까지 같은 문장 반복 없음 ----
-let mode=store.get('t900.mode','all');if(!['all','t','g','p','d','e','r'].includes(mode))mode='all';
+let mode=store.get('t900.mode','all');if(!['all','t','f','g','p','d','e','r','psy','dark','pers','econ','law','intl','sci','med'].includes(mode))mode='all';
 const wInMode=k=>mode==='e'?k==='d':inMode(k);
 const inMode=k=>mode==='all'||k===mode;
 // 공부 글(토익/GRE)과 쉬어가는 글(유머/잡담)을 따로 섞어 두고 번갈아 뽑음
@@ -466,6 +475,7 @@ ${qbox(qpi)}
 const QZ={};
 const quiz=(mins,fresh)=>{
   const words=Object.keys(D).filter(l=>wInMode(KIND(l))&&LP[l]!==undefined);
+  if(words.length<8&&TSUBS.has(mode))words.push(...Object.keys(D).filter(l=>TSUBS.has(KIND(l))&&!wInMode(KIND(l))&&LP[l]!==undefined));
   if(words.length<4)return certQuiz(mins,fresh);
   let q,type=rnd(3);
   const l=words[rnd(words.length)];
@@ -482,7 +492,7 @@ const quiz=(mins,fresh)=>{
     let done=false;
     const sent=P[pi][1].replace(RE,(all,f,lm)=>{if(!done&&all===m[0]){done=true;return '_____'}return f});
     const pos=D[m[2]][0];
-    const same=Object.keys(D).filter(w=>D[w][0]===pos&&w!==m[2]&&wInMode(KIND(w)));
+    let same=Object.keys(D).filter(w=>D[w][0]===pos&&w!==m[2]&&wInMode(KIND(w)));if(same.length<3)same=Object.keys(D).filter(w=>D[w][0]===pos&&w!==m[2]&&(TSUBS.has(KIND(w))||wInMode(KIND(w))));
     q={text:`빈칸에 알맞은 단어는?\n${sent}`,ans:m[1],l:m[2],f:m[1],pi};
     q.opts=shuffle([m[1],...pick(same,3,[m[2]])]);
   }
@@ -591,7 +601,9 @@ const topRefresh=()=>{show('feed');scrollTo({top:0,behavior:'smooth'});setTimeou
 $('logo').onclick=topRefresh;$('n-rand').onclick=topRefresh;$('newpill').onclick=topRefresh;
 // 스크롤 내려간 상태에서 가끔 '새 게시물' 알림
 setInterval(()=>{const n=$('newpill');if(view==='feed'&&scrollY>900&&!busy&&!n.classList.contains('on')){n.classList.remove('up');n.classList.add('on')}},45000);
-{let lastY=scrollY;addEventListener('scroll',()=>{const y=scrollY,d=y-lastY;if(Math.abs(d)<6)return;lastY=y;const n=$('newpill');if(view==='feed'&&n.classList.contains('on'))n.classList.toggle('up',d>0&&y>60)},{passive:true})}
+{let lastY=scrollY,upRun=0;addEventListener('scroll',()=>{const y=scrollY,d=y-lastY;if(Math.abs(d)<6)return;lastY=y;const n=$('newpill');if(view!=='feed'||!n.classList.contains('on'))return;
+  if(d>0){upRun=0;if(y>60)n.classList.add('up')}
+  else{upRun+=-d;if(upRun>=150||y<=60)n.classList.remove('up')}},{passive:true})}
 
 // ---- 게시물 동작 ----
 const onPost=e=>{
@@ -688,7 +700,7 @@ let tt;const toast=m=>{const t=$('toast');t.textContent=m;t.classList.add('on');
 const renderBook=()=>{
   const ks=Object.keys(saved).filter(l=>D[l]&&wInMode(KIND(l))).sort((a,b)=>saved[b].t-saved[a].t);
   const total=Object.keys(D).filter(l=>wInMode(KIND(l))).length;
-  const lab={all:'전체',t:'토익',g:'GRE',p:'편입',d:'IT',e:'자격증 (IT 용어)',r:'무선'}[mode];
+  const lab={all:'전체',t:'토익',f:'토플',g:'GRE',p:'편입',d:'IT',e:'자격증 (IT 용어)',r:'무선',psy:'심리학',dark:'다크 심리학',pers:'설득',econ:'경제',law:'법학',intl:'국제법',sci:'과학',med:'의학'}[mode];
   $('book').innerHTML=`<div class="bhead"><h2>내 단어장</h2><p>${lab} · 저장 ${ks.length}개 · 전체 어휘 ${total}개</p></div>`+
    (ks.length?ks.map(l=>{const [ps,mn]=D[l]||['',''];const s=saved[l];const ex=P[s.p]?plain(P[s.p][1]):'';
     return `<div class="bitem" data-p="${s.p}"><div><button class="wd" data-say="${esc(l)}">${esc(l)}</button><span class="ps">${esc(ps)}</span><span class="tag ${KIND(l)}">${TAGN[KIND(l)]}</span><div class="mn">${esc(mn)}</div><div class="ex">${esc(ex)}</div></div><button class="x" data-del="${esc(l)}" aria-label="${esc(l)} 삭제">✕</button></div>`}).join('')
