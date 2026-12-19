@@ -50,7 +50,7 @@ header{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 8
     <button role="tab" id="t-feed" aria-selected="true">추천</button>
     <button role="tab" id="t-book" aria-selected="false">내 단어장 <span id="cnt"></span></button>
   </div>
-  <div class="chips" id="chips"><button data-m="all">전체</button><button data-m="t">토익</button><button data-m="f">토플</button><button data-m="g">GRE</button><button data-m="p">편입</button><button data-m="d">IT</button><button data-m="e">자격증</button><button data-m="r">무선</button><button data-m="psy">심리학</button><button data-m="dark">다크 심리학</button><button data-m="pers">설득</button><button data-m="econ">경제</button><button data-m="law">법학</button><button data-m="intl">국제법</button><button data-m="sci">과학</button><button data-m="med">의학</button><button data-m="mus">음악</button><button data-m="art">예술</button><button data-m="hist">역사</button></div>
+  <div class="chips" id="chips"><button data-m="all">전체</button><button data-m="t">토익</button><button data-m="f">토플</button><button data-m="g">GRE</button><button data-m="p">편입</button><button data-m="d">IT</button><button data-m="e">자격증</button><button data-m="r">무선</button><button data-m="n">줄임말</button><button data-m="psy">심리학</button><button data-m="dark">다크 심리학</button><button data-m="pers">설득</button><button data-m="econ">경제</button><button data-m="law">법학</button><button data-m="intl">국제법</button><button data-m="sci">과학</button><button data-m="med">의학</button><button data-m="mus">음악</button><button data-m="art">예술</button><button data-m="hist">역사</button></div>
 </header>
 
 <style>
@@ -93,6 +93,7 @@ header{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 8
 .acts .bm.on{color:var(--blue)}.acts .bm.on svg{fill:currentColor}
 #more{padding:28px;display:flex;justify-content:center}
 .tag{display:inline-block;font-size:11px;font-weight:700;border-radius:4px;padding:1px 6px;margin-left:6px;vertical-align:2px}
+.tag.n{background:light-dark(#fff0f6,#3a1028);color:light-dark(#c2185b,#ff8fc0)}
 .tag.o{background:light-dark(#e6fbf3,#0f3326);color:light-dark(#0a8a5f,#6fe0b4)}
 .tag.c{background:light-dark(#fff1e0,#3a2510);color:light-dark(#c2570c,#f4a261)}
 .tag.p{background:light-dark(#e6f6ea,#12301b);color:light-dark(#1f7a3a,#7bd88f)}
@@ -348,6 +349,10 @@ nav button.on svg{stroke-width:2.6}
 <script src="culture.js"></script>
 <script src="vocab3.js"></script>
 <script src="vocab4.js"></script>
+<script src="slang.js"></script>
+<script src="vocab5.js"></script>
+<script src="vocab6.js"></script>
+<script src="phrases.js"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -357,18 +362,18 @@ const A=window.ACCOUNTS,TD=window.DICT,GD=window.GRE_DICT||{},CD=window.CASUAL_D
 // 잡지식 용어는 처음 등장한 글의 분야로 분류
 const TSUBS=new Set(['psy','dark','pers','econ','law','intl','sci','med','mus','art','hist']),KSUB={};
 [...(window.TRIVIA_POSTS||[]),...(window.TRIVIA2_POSTS||[]),...(window.CULTURE_POSTS||[])].forEach(p=>{for(const m of p[1].matchAll(/\{([^|}]+)\|([^}]+)\}/g))if(m[2] in KD&&!KSUB[m[2]])KSUB[m[2]]=p[3]});
-const OD=window.ONOMA_DICT||{};
-const D=Object.assign({},OD,KD,FD,RD,DD,PD,CD,GD,TD);
-const KIND=l=>l in TD?'t':l in GD?'g':l in PD?'p':l in FD?'f':l in DD?'d':l in RD?'r':l in KD?(KSUB[l]||'sci'):l in OD?'o':'c';
-const TAGN={t:'TOEIC',f:'TOEFL',g:'GRE',p:'편입',d:'IT',r:'무선',psy:'심리학',dark:'다크 심리학',pers:'설득',econ:'경제',law:'법학',intl:'국제법',sci:'과학',med:'의학',mus:'음악',art:'예술',hist:'역사',o:'의성어·감탄사',c:'일상'};
+const OD=window.ONOMA_DICT||{},SD=window.SLANG_DICT||{};
+const D=Object.assign({},SD,OD,KD,FD,RD,DD,PD,CD,GD,TD);
+const KIND=l=>l in TD?'t':l in GD?'g':l in PD?'p':l in FD?'f':l in DD?'d':l in RD?'r':l in KD?(KSUB[l]||'sci'):l in OD?'o':l in SD?'n':'c';
+const TAGN={t:'TOEIC',f:'TOEFL',g:'GRE',p:'편입',d:'IT',r:'무선',n:'줄임말·신조어',psy:'심리학',dark:'다크 심리학',pers:'설득',econ:'경제',law:'법학',intl:'국제법',sci:'과학',med:'의학',mus:'음악',art:'예술',hist:'역사',o:'의성어·감탄사',c:'일상'};
 // 토익 글을 맨 앞에 두어, 예전에 저장한 단어의 글 번호가 그대로 유지되게 함
-const P=[...window.POSTS.map(p=>[...p,'t']),...(window.GRE_POSTS||[]).map(p=>[...p,'g']),...(window.FUN_POSTS||[]).map(p=>[...p,'h']),...(window.CASUAL_POSTS||[]).map(p=>[...p,'c']),...(window.LONG_POSTS||[]).map(([k,a,t,ko])=>[a,t,ko,k]),...(window.PY_POSTS||[]).map(p=>[...p,'p']),...(window.SOCIAL_POSTS||[]).map(p=>[...p,'c']),...(window.DEV_POSTS||[]).map(([a,t,ko,r])=>[a,t,ko,'d',r||null,null]),...(window.SPICY_POSTS||[]).map(([k,a,t,ko,r,q])=>[a,t,ko,k,r||null,q||null]),...(window.CERT_POSTS||[]).map(p=>[...p,'e']),...(window.RADIO_POSTS||[]).map(p=>[...p,'r']),...(window.FUN2_POSTS||[]).map(([k,a,t,ko])=>[a,t,ko,k]),...(window.ONOMA_POSTS||[]).map(([k,a,t,ko])=>[a,t,ko,k]),...(window.VOCAB2_POSTS||[]).map(([k,a,t,ko])=>[a,t,ko,k]),...(window.VOCAB3_POSTS||[]).map(([k,a,t,ko])=>[a,t,ko,k]),...(window.VOCAB4_POSTS||[]).map(([k,a,t,ko])=>[a,t,ko,k]),...[...(window.TRIVIA_POSTS||[]),...(window.TRIVIA2_POSTS||[]),...(window.CULTURE_POSTS||[])].map(([a,t,ko,sub])=>[a,t,ko,sub])];
+const P=[...window.POSTS.map(p=>[...p,'t']),...(window.GRE_POSTS||[]).map(p=>[...p,'g']),...(window.FUN_POSTS||[]).map(p=>[...p,'h']),...(window.CASUAL_POSTS||[]).map(p=>[...p,'c']),...(window.LONG_POSTS||[]).map(([k,a,t,ko])=>[a,t,ko,k]),...(window.PY_POSTS||[]).map(p=>[...p,'p']),...(window.SOCIAL_POSTS||[]).map(p=>[...p,'c']),...(window.DEV_POSTS||[]).map(([a,t,ko,r])=>[a,t,ko,'d',r||null,null]),...(window.SPICY_POSTS||[]).map(([k,a,t,ko,r,q])=>[a,t,ko,k,r||null,q||null]),...(window.CERT_POSTS||[]).map(p=>[...p,'e']),...(window.RADIO_POSTS||[]).map(p=>[...p,'r']),...(window.FUN2_POSTS||[]).map(([k,a,t,ko])=>[a,t,ko,k]),...(window.ONOMA_POSTS||[]).map(([k,a,t,ko])=>[a,t,ko,k]),...(window.VOCAB2_POSTS||[]).map(([k,a,t,ko])=>[a,t,ko,k]),...(window.VOCAB3_POSTS||[]).map(([k,a,t,ko])=>[a,t,ko,k]),...(window.VOCAB4_POSTS||[]).map(([k,a,t,ko])=>[a,t,ko,k]),...(window.SLANG_POSTS||[]).map(([a,t,ko])=>[a,t,ko,'n']),...(window.VOCAB5_POSTS||[]).map(([k,a,t,ko])=>[a,t,ko,k]),...(window.VOCAB6_POSTS||[]).map(([k,a,t,ko])=>[a,t,ko,k]),...(window.PHRASE_POSTS||[]).map(([k,a,t,ko])=>[a,t,ko,k]),...[...(window.TRIVIA_POSTS||[]),...(window.TRIVIA2_POSTS||[]),...(window.CULTURE_POSTS||[])].map(([a,t,ko,sub])=>[a,t,ko,sub])];
 // ---- 내 계정과 내가 쓴 글 ----
 let myName=store.get('t900.myname','나');
 A.push([myName,'me','#00AEDD',0]);const MY_ACC=A.length-1;
 (window.BIOS||(window.BIOS={})).me=['영어로 한 줄씩 써 보는 중 ✍️',new Date().getFullYear(),new Date().getMonth()+1];
 // 내가 쓴 영어 문장에서 사전에 있는 단어를 자동으로 찾아 표시
-const STOP=new Set(['over','fr','tbh','ngl','gg','afk','73','cq','ship','join','fork','trace','index','agent','lag','loot','buff','carry','judge','vibe','minutes','quote','bid','patch','brief','drill','cache','query','sprint','roast','cozy','binge','recall','observer','address','balance','settle','approach','forward','monitor','prompt','median','over']);
+const STOP=new Set(['later','personal','lose','loose','beside','besides','random','novel','host','vital','urge','check in','check out','pick up','set up','go over','deal with','depend on','take on','take up','turn out','line up','catch up','as of','as per','prior to','on time','in advance','fill in','hand in','turn in','ate','bet','mid','ghost','flex','ratio','stan','salty','lurk','receipts','ick','goat','slay','eta','ooo','til','ama','ily','tbt','dm','np','ig','yw','over','fr','tbh','ngl','gg','afk','73','cq','ship','join','fork','trace','index','agent','lag','loot','buff','carry','judge','vibe','minutes','quote','bid','patch','brief','drill','cache','query','sprint','roast','cozy','binge','recall','observer','address','balance','settle','approach','forward','monitor','prompt','median','over']);
 const vars=l=>{const v=new Set([l]),b=l.replace(/^be /,'');v.add(b);
   if(/^[a-z-]+$/.test(b)){v.add(b+'s');v.add(b+'es');v.add(b+'ed');v.add(b+'d');v.add(b+'ing');v.add(b+'ly');
     if(b.endsWith('e')){v.add(b.slice(0,-1)+'ing')}
@@ -397,7 +402,7 @@ const buildMute=()=>{MRX=muted.length?new RegExp(muted.map(w=>/^[A-Za-z]/.test(w
 const mHit=(en,ko)=>{if(!MRX||!en)return false;const lem=[...String(en).matchAll(/\{([^|}]+)\|([^}]+)\}/g)].map(m=>m[2]).join(' | ');return MRX.test(String(en).replace(/\{([^|}]+)\|([^}]+)\}/g,'$1')+' | '+lem+' | '+(ko||''))};
 
 // ---- 셔플 덱: 한 바퀴 다 돌 때까지 같은 문장 반복 없음 ----
-let mode=store.get('t900.mode','all');if(!['all','t','f','g','p','d','e','r','psy','dark','pers','econ','law','intl','sci','med','mus','art','hist'].includes(mode))mode='all';
+let mode=store.get('t900.mode','all');if(!['all','t','f','g','p','d','e','r','n','psy','dark','pers','econ','law','intl','sci','med','mus','art','hist'].includes(mode))mode='all';
 const wInMode=k=>mode==='e'?k==='d':inMode(k);
 const inMode=k=>mode==='all'||k===mode;
 // 공부 글(토익/GRE)과 쉬어가는 글(유머/잡담)을 따로 섞어 두고 번갈아 뽑음
@@ -755,7 +760,7 @@ let tt;const toast=m=>{const t=$('toast');t.textContent=m;t.classList.add('on');
 const renderBook=()=>{
   const ks=Object.keys(saved).filter(l=>D[l]&&wInMode(KIND(l))).sort((a,b)=>saved[b].t-saved[a].t);
   const total=Object.keys(D).filter(l=>wInMode(KIND(l))).length;
-  const lab={all:'전체',t:'토익',f:'토플',g:'GRE',p:'편입',d:'IT',e:'자격증 (IT 용어)',r:'무선',psy:'심리학',dark:'다크 심리학',pers:'설득',econ:'경제',law:'법학',intl:'국제법',sci:'과학',med:'의학',mus:'음악',art:'예술',hist:'역사'}[mode];
+  const lab={all:'전체',t:'토익',f:'토플',g:'GRE',p:'편입',d:'IT',e:'자격증 (IT 용어)',r:'무선',n:'줄임말·신조어',psy:'심리학',dark:'다크 심리학',pers:'설득',econ:'경제',law:'법학',intl:'국제법',sci:'과학',med:'의학',mus:'음악',art:'예술',hist:'역사'}[mode];
   $('book').innerHTML=`<div class="bhead"><h2>내 단어장</h2><p>${lab} · 저장 ${ks.length}개 · 전체 어휘 ${total}개</p></div>`+
    (ks.length?ks.map(l=>{const [ps,mn]=D[l]||['',''];const s=saved[l];const ex=P[s.p]?plain(P[s.p][1]):'';
     return `<div class="bitem" data-p="${s.p}"><div><button class="wd" data-say="${esc(l)}">${esc(l)}</button><span class="ps">${esc(ps)}</span><span class="tag ${KIND(l)}">${TAGN[KIND(l)]}</span><div class="mn">${esc(mn)}</div><div class="ex">${esc(ex)}</div></div><button class="x" data-del="${esc(l)}" aria-label="${esc(l)} 삭제">✕</button></div>`}).join('')
