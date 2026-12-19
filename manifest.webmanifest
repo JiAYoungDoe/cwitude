@@ -1,0 +1,15 @@
+{
+  "name": "Cwitude",
+  "short_name": "Cwitude",
+  "description": "피드처럼 넘겨 보는 토익 900+ · GRE 단어장",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#00AEDD",
+  "theme_color": "#00AEDD",
+  "lang": "ko",
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}
+  ]
+}
