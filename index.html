@@ -346,6 +346,8 @@ nav button.on svg{stroke-width:2.6}
 <script src="trivia2.js"></script>
 <script src="onoma.js"></script>
 <script src="culture.js"></script>
+<script src="vocab3.js"></script>
+<script src="vocab4.js"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -360,7 +362,7 @@ const D=Object.assign({},OD,KD,FD,RD,DD,PD,CD,GD,TD);
 const KIND=l=>l in TD?'t':l in GD?'g':l in PD?'p':l in FD?'f':l in DD?'d':l in RD?'r':l in KD?(KSUB[l]||'sci'):l in OD?'o':'c';
 const TAGN={t:'TOEIC',f:'TOEFL',g:'GRE',p:'편입',d:'IT',r:'무선',psy:'심리학',dark:'다크 심리학',pers:'설득',econ:'경제',law:'법학',intl:'국제법',sci:'과학',med:'의학',mus:'음악',art:'예술',hist:'역사',o:'의성어·감탄사',c:'일상'};
 // 토익 글을 맨 앞에 두어, 예전에 저장한 단어의 글 번호가 그대로 유지되게 함
-const P=[...window.POSTS.map(p=>[...p,'t']),...(window.GRE_POSTS||[]).map(p=>[...p,'g']),...(window.FUN_POSTS||[]).map(p=>[...p,'h']),...(window.CASUAL_POSTS||[]).map(p=>[...p,'c']),...(window.LONG_POSTS||[]).map(([k,a,t,ko])=>[a,t,ko,k]),...(window.PY_POSTS||[]).map(p=>[...p,'p']),...(window.SOCIAL_POSTS||[]).map(p=>[...p,'c']),...(window.DEV_POSTS||[]).map(([a,t,ko,r])=>[a,t,ko,'d',r||null,null]),...(window.SPICY_POSTS||[]).map(([k,a,t,ko,r,q])=>[a,t,ko,k,r||null,q||null]),...(window.CERT_POSTS||[]).map(p=>[...p,'e']),...(window.RADIO_POSTS||[]).map(p=>[...p,'r']),...(window.FUN2_POSTS||[]).map(([k,a,t,ko])=>[a,t,ko,k]),...(window.ONOMA_POSTS||[]).map(([k,a,t,ko])=>[a,t,ko,k]),...(window.VOCAB2_POSTS||[]).map(([k,a,t,ko])=>[a,t,ko,k]),...[...(window.TRIVIA_POSTS||[]),...(window.TRIVIA2_POSTS||[]),...(window.CULTURE_POSTS||[])].map(([a,t,ko,sub])=>[a,t,ko,sub])];
+const P=[...window.POSTS.map(p=>[...p,'t']),...(window.GRE_POSTS||[]).map(p=>[...p,'g']),...(window.FUN_POSTS||[]).map(p=>[...p,'h']),...(window.CASUAL_POSTS||[]).map(p=>[...p,'c']),...(window.LONG_POSTS||[]).map(([k,a,t,ko])=>[a,t,ko,k]),...(window.PY_POSTS||[]).map(p=>[...p,'p']),...(window.SOCIAL_POSTS||[]).map(p=>[...p,'c']),...(window.DEV_POSTS||[]).map(([a,t,ko,r])=>[a,t,ko,'d',r||null,null]),...(window.SPICY_POSTS||[]).map(([k,a,t,ko,r,q])=>[a,t,ko,k,r||null,q||null]),...(window.CERT_POSTS||[]).map(p=>[...p,'e']),...(window.RADIO_POSTS||[]).map(p=>[...p,'r']),...(window.FUN2_POSTS||[]).map(([k,a,t,ko])=>[a,t,ko,k]),...(window.ONOMA_POSTS||[]).map(([k,a,t,ko])=>[a,t,ko,k]),...(window.VOCAB2_POSTS||[]).map(([k,a,t,ko])=>[a,t,ko,k]),...(window.VOCAB3_POSTS||[]).map(([k,a,t,ko])=>[a,t,ko,k]),...(window.VOCAB4_POSTS||[]).map(([k,a,t,ko])=>[a,t,ko,k]),...[...(window.TRIVIA_POSTS||[]),...(window.TRIVIA2_POSTS||[]),...(window.CULTURE_POSTS||[])].map(([a,t,ko,sub])=>[a,t,ko,sub])];
 // ---- 내 계정과 내가 쓴 글 ----
 let myName=store.get('t900.myname','나');
 A.push([myName,'me','#00AEDD',0]);const MY_ACC=A.length-1;
