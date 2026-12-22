@@ -220,10 +220,33 @@ nav button{flex:1;height:54px;display:grid;place-items:center;color:var(--sub)}
 nav button.on{color:var(--brand)}
 nav svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2}
 nav button.on svg{stroke-width:2.6}
+nav button{position:relative}
+#nbadge{position:absolute;top:8px;left:calc(50% + 4px);min-width:18px;height:18px;padding:0 5px;border-radius:999px;background:#f4245e;color:#fff;font-size:11px;font-weight:800;line-height:18px;text-align:center;border:2px solid var(--bg);box-sizing:content-box}
+#nbanner{position:fixed;left:50%;top:calc(10px + env(safe-area-inset-top));z-index:60;width:min(560px,calc(100% - 20px));transform:translate(-50%,-140%);transition:transform .25s ease;display:flex;align-items:center;gap:12px;text-align:left;padding:12px 14px;border-radius:16px;background:var(--bg);color:var(--ink);border:1px solid var(--line);box-shadow:0 8px 28px rgb(0 0 0/.18)}
+#nbanner.on{transform:translate(-50%,0)}
+#nbanner .nbi{flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--brand);color:#06222b}
+#nbanner b{display:block;font-size:14px;line-height:1.35}#nbanner small{display:block;color:var(--sub);font-size:12.5px;margin-top:1px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:calc(min(560px,100vw - 20px) - 80px)}
+.ntabs{display:flex;border-bottom:1px solid var(--line);position:sticky;top:calc(54px + env(safe-area-inset-top));background:var(--bg);z-index:9}
+.ntabs button{flex:1;height:48px;font-weight:700;color:var(--sub);position:relative}
+.ntabs button[aria-selected="true"]{color:var(--ink)}.ntabs button[aria-selected="true"]::after{content:'';position:absolute;left:50%;bottom:0;width:56px;height:4px;border-radius:4px;background:var(--brand);transform:translateX(-50%)}
+.nrow{display:flex;gap:12px;width:100%;text-align:left;padding:14px 16px;border-bottom:1px solid var(--line);align-items:flex-start;position:relative;color:var(--ink)}
+.nrow:hover{background:var(--hover)}.nrow.unread{background:color-mix(in srgb,var(--brand) 8%,var(--bg))}
+.nic{flex:none;width:32px;display:grid;place-items:center;padding-top:2px}.nic svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2}
+.n-like{color:#f4245e}.n-like svg{fill:#f4245e}.n-rt{color:#00ba7c}.n-reply{color:var(--brand)}.n-follow{color:var(--brand)}.n-post{color:#f5a623}.n-word{color:#7c5cff}.n-word svg{fill:#7c5cff}
+.nb{flex:1;min-width:0;display:flex;flex-direction:column;gap:5px}
+.navs{display:flex;gap:4px}.nava{width:30px!important;height:30px!important;font-size:13px!important;flex:none}
+.ntx{font-size:15px;line-height:1.4}.ntx time{color:var(--sub);font-size:13px;margin-left:2px}
+.nsub{color:var(--sub);font-size:14px;line-height:1.4;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.ndot{position:absolute;right:16px;top:20px;width:8px;height:8px;border-radius:50%;background:var(--brand)}
+.nempty{text-align:center;padding:48px 20px;line-height:1.7}.nempty .fbtn{margin-top:12px}
+.stog small{display:block;color:var(--sub);font-size:12.5px;margin-top:2px}
+.stog.sub{padding-left:14px}.stog.dis{opacity:.45;pointer-events:none}
+.ntest{margin-top:6px}
 </style>
 <nav><div>
   <button id="n-home" class="on" aria-label="홈"><svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z"/></svg></button>
   <button id="n-rand" aria-label="새 문장 불러오기"><svg viewBox="0 0 24 24"><path d="M4 4v6h6M20 20v-6h-6"/><path d="M5.5 15a7.5 7.5 0 0 0 13 2M18.5 9a7.5 7.5 0 0 0-13-2"/></svg></button>
+  <button id="n-noti" aria-label="알림"><svg viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.9 1.9 0 0 0 3.4 0"/></svg><span id="nbadge" hidden></span></button>
   <button id="n-book" aria-label="내 단어장"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></svg></button>
 </div></nav>
 
@@ -269,16 +292,58 @@ nav button.on svg{stroke-width:2.6}
 #cpost{background:var(--brand);color:var(--onb);font-weight:800}
 #cpost:disabled{opacity:.4;cursor:not-allowed}
 .crow{display:flex;gap:12px}
-#ctext{flex:1;min-height:120px;resize:vertical;border:0;outline:0;background:transparent;color:var(--ink);font:18px/1.5 inherit;font-family:inherit;padding:6px 0}
+.cwrap{flex:1;min-width:0;position:relative}
+#ctext,#cmirror{font-family:inherit;font-size:18px;line-height:1.5;font-weight:400;padding:6px 0;letter-spacing:normal;word-spacing:normal;tab-size:4}
+#ctext{position:relative;z-index:1;display:block;width:100%;box-sizing:border-box;min-height:120px;resize:vertical;border:0;outline:0;background:transparent;color:var(--ink)}
+#cmirror{position:absolute;inset:0;z-index:0;overflow:hidden;white-space:pre-wrap;overflow-wrap:break-word;word-break:normal;color:transparent;pointer-events:none;user-select:none}
+#cmirror mark{color:transparent;background:none;text-decoration:underline wavy;text-decoration-skip-ink:none;text-underline-offset:4px;text-decoration-thickness:1.5px}
+#cmirror .u-gram,#cmirror .u-spell{text-decoration-color:light-dark(#d32f2f,#ff7b7b)}
+#cmirror .u-word{text-decoration-color:light-dark(#e07800,#ffb74d)}
+#cmirror .u-style{text-decoration-color:light-dark(#1e6fd9,#7ab4ff);text-decoration-style:dotted;text-decoration-thickness:2px}
 #ctext:focus-visible{outline:2px solid var(--brand);border-radius:8px}
 .cbar{display:flex;align-items:center;justify-content:space-between;gap:10px;border-top:1px solid var(--line);padding-top:10px;margin-top:6px}
 .chint{font-size:13px;color:var(--sub)}
 #ccount{font-size:13px;font-weight:700;color:var(--sub);min-width:44px;text-align:end}
 #ccount.warn{color:#e8a200}#ccount.over{color:var(--pink)}
 #cwords{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+#gcheck{margin-top:10px;border:1px solid var(--line);border-radius:14px;padding:10px 12px;background:var(--hover)}
+#gcheck .gh{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:800}
+#gcheck .gh.ok{color:light-dark(#1a7f45,#5ad08a)}
+#gcheck .gsub{font-weight:600;color:var(--sub);font-size:12.5px}
+#gcheck .gbtns{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+#gcheck .gbtns:empty{display:none}
+#gcheck .gall{height:32px;padding:0 14px;border-radius:999px;background:var(--brand);color:#06222b;font-weight:800;font-size:13px}
+#gcheck .gall2{height:32px;padding:0 14px;border-radius:999px;border:1px solid var(--line);color:var(--ink);font-weight:700;font-size:13px;background:var(--bg)}
+#gcheck .gsty{font-style:normal;font-weight:800;color:var(--ink)}
+#gcheck .gm2{font-size:11.5px;color:var(--sub);margin-top:1px}
+.gk-h{background:var(--chip);color:var(--sub)}
+#gcheck ul{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-direction:column;gap:8px}
+#gcheck .gi{display:flex;align-items:flex-start;gap:8px}
+#gcheck .gk{flex:none;font-size:11px;font-weight:800;border-radius:6px;padding:2px 6px;margin-top:2px}
+.gk-g{background:light-dark(#ffe3e3,#4a1c1c);color:light-dark(#c62828,#ff9a9a)}
+.gk-s{background:light-dark(#fff0d9,#45300f);color:light-dark(#b35c00,#ffbf66)}
+.gk-w{background:light-dark(#e3f1ff,#12304d);color:light-dark(#1565c0,#8cc4ff)}
+.gk-y{background:light-dark(#efe7ff,#2c2046);color:light-dark(#6a3fc4,#c3a8ff)}
+#gcheck .gb{flex:1;min-width:0;font-size:14px;line-height:1.4}
+#gcheck .gx s{color:light-dark(#c62828,#ff9a9a);text-decoration-thickness:2px}
+#gcheck .gx b{color:light-dark(#1a7f45,#5ad08a)}
+#gcheck .gm{font-size:12.5px;color:var(--sub);margin-top:2px}
+#gcheck .gfix,#gcheck .gfind{flex:none;height:30px;padding:0 10px;border-radius:9px;border:1px solid var(--line);font-size:13px;font-weight:700;color:var(--ink);background:var(--bg)}
+#gcheck .gfix:hover,#gcheck .gfind:hover{background:var(--chip)}
+#gcheck details{margin-top:8px}
+#gcheck summary{font-size:13px;color:var(--sub);cursor:pointer;font-weight:700}
+#gcheck .gacts{display:flex;gap:6px;margin-top:5px;flex-wrap:wrap}
+#gcheck .gacts button{height:26px;padding:0 9px;border-radius:999px;border:1px solid var(--line);font-size:12px;font-weight:700;color:var(--sub);background:var(--bg)}
+#gcheck .gacts button:hover{color:var(--ink);background:var(--chip)}
+#gcheck .gtog{margin-left:auto;height:28px;padding:0 10px;border-radius:999px;border:1px solid var(--line);font-size:12px;font-weight:700;color:var(--sub);background:var(--bg)}
+#gcheck .gign{font-size:12px;color:var(--sub);margin-top:6px}#gcheck .gign button{color:var(--brand);font-weight:700;font-size:12px;padding:0 4px}
+.stog{display:flex;align-items:center;gap:12px;margin:10px 0}.stog span{flex:1;font-size:15px}
+.sw{position:relative;width:48px;height:28px;border-radius:999px;background:var(--line);flex:none;transition:background .15s}.sw::after{content:'';position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:transform .15s}
+.sw[aria-checked="true"]{background:var(--brand)}.sw[aria-checked="true"]::after{transform:translateX(20px)}
+#gcheck .gnote{font-size:11.5px;color:var(--sub);margin-top:8px}
 #cwords span{font-size:13px;background:var(--chip);color:var(--blue);border-radius:8px;padding:3px 8px}
 #cwords em{font-style:normal;color:var(--sub)}
-#cko{width:100%;margin-top:10px;font:16px inherit;font-family:inherit;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--hover);color:var(--ink)}
+#cko{width:100%;margin-top:10px;font-family:inherit;font-size:16px;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--hover);color:var(--ink)}
 .emo{display:flex;gap:4px;flex-wrap:wrap;margin-top:8px}
 .emo button{font-size:20px;width:40px;height:40px;border-radius:10px}
 .emo button:hover{background:var(--hover)}
@@ -385,21 +450,22 @@ nav button.on svg{stroke-width:2.6}
 .brow .bi small{color:var(--sub)}
 .brow .fbtn{height:34px;padding:0 14px;font-size:14px}
 .sempty{color:var(--sub);font-size:14px;padding:6px 0}
-#mform{display:flex;gap:8px;margin-bottom:12px}
-#minp{flex:1;min-width:0;font:16px inherit;font-family:inherit;padding:8px 12px;border-radius:12px;border:1px solid var(--line);background:var(--hover);color:var(--ink)}
-#mwords{display:flex;flex-wrap:wrap;gap:8px}
-#mwords span{display:inline-flex;align-items:center;gap:4px;background:var(--chip);color:var(--ink);border-radius:10px;padding:4px 4px 4px 12px;font-size:14px}
-#mwords button{width:28px;height:28px;border-radius:8px;color:var(--sub);font-size:16px}
-#mwords button:hover{background:var(--hover)}
-#nameinp{flex:1;font:16px inherit;font-family:inherit;padding:8px 12px;border-radius:12px;border:1px solid var(--line);background:var(--hover);color:var(--ink)}
+#mform,#dform{display:flex;gap:8px;margin-bottom:12px}
+#minp,#dinp{flex:1;min-width:0;font-family:inherit;font-size:16px;padding:8px 12px;border-radius:12px;border:1px solid var(--line);background:var(--hover);color:var(--ink)}
+#mwords,#dwords{display:flex;flex-wrap:wrap;gap:8px}
+#mwords span,#dwords span{display:inline-flex;align-items:center;gap:4px;background:var(--chip);color:var(--ink);border-radius:10px;padding:4px 4px 4px 12px;font-size:14px}
+#mwords button,#dwords button{width:28px;height:28px;border-radius:8px;color:var(--sub);font-size:16px}
+#mwords button:hover,#dwords button:hover{background:var(--hover)}
+#nameinp{flex:1;font-family:inherit;font-size:16px;padding:8px 12px;border-radius:12px;border:1px solid var(--line);background:var(--hover);color:var(--ink)}
 </style>
 <button id="fab" aria-label="게시글 쓰기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M14 6l4 4"/></svg></button>
 <div id="cdim"></div>
 <div id="csheet" role="dialog" aria-modal="true" aria-label="게시글 쓰기">
   <div class="chead"><button id="ccancel">취소</button><button id="cpost" disabled>게시하기</button></div>
-  <div class="crow"><div class="av" id="cav" style="background:#00AEDD;color:#06222b">나</div><textarea id="ctext" maxlength="200" placeholder="무슨 일이 있었나요? 영어로 써 보세요 ✍️"></textarea></div>
+  <div class="crow"><div class="av" id="cav" style="background:#00AEDD;color:#06222b">나</div><div class="cwrap"><div id="cmirror" aria-hidden="true"></div><textarea id="ctext" maxlength="200" spellcheck="false" placeholder="무슨 일이 있었나요? 영어로 써 보세요 ✍️"></textarea></div></div>
   <div class="emo" id="cemo"></div>
   <div class="cbar"><span class="chint">사전에 있는 단어는 자동으로 표시돼요</span><span id="ccount">140</span></div>
+  <div id="gcheck" aria-live="polite" hidden></div>
   <div id="cwords"></div>
   <input id="cko" maxlength="200" placeholder="한국어 해석 (선택)" autocomplete="off">
 </div>
@@ -409,6 +475,7 @@ nav button.on svg{stroke-width:2.6}
 <div id="mdim"></div>
 <div id="msheet" role="dialog" aria-modal="true" aria-label="게시물 메뉴"><div class="grab"></div><div class="mhd" id="mhd"></div><div id="mitems"></div><button id="mcancel">취소</button></div>
 <div id="toast"></div>
+<button id="nbanner" hidden><span class="nbi"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.9 1.9 0 0 0 3.4 0"/></svg></span><span><b></b><small></small></span></button>
 
 <script src="data.js"></script>
 <script src="gre.js"></script>
@@ -437,6 +504,7 @@ nav button.on svg{stroke-width:2.6}
 <script src="art.js"></script>
 <script src="crime.js"></script>
 <script src="more.js"></script>
+<script src="grammar.js"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -579,13 +647,18 @@ const MORE='<button class="more" data-act="more" aria-label="더 보기: 차단,
 let uid=0;
 const ART=window.ART||{};
 const picBtn=(k,alt)=>`<button class="pic" data-act="pic" data-art="${esc(k)}" data-alt="${esc(alt||'')}" aria-label="그림 크게 보기: ${esc(alt||'')}">${ART[k]}</button>`;
+// 내 글의 마음에 들어요·리포스트: 글을 쓴 뒤 하루 동안 점점 도착 (앞쪽에 많이)
+const engOf=pi=>{const S=srnd(pi*31+5),rtN=S(6),lkN=S(40),R=srnd(pi*613+29),ts=P[pi][6];
+  const mk=n=>{const o=[],us=new Set();for(let i=0;i<n;i++){let a=RP[R(RP.length)],g=0;while(us.has(a)&&g++<30)a=RP[R(RP.length)];us.add(a);const d=1+Math.floor(Math.pow(R(1000)/1000,2.2)*1440);o.push({a,t:ts+d*60000})}return o.sort((x,y)=>x.t-y.t)};
+  return {lk:mk(lkN),rt:mk(rtN)}};
+const engCnt=(pi,k)=>{const now=Date.now();return engOf(pi)[k].filter(e=>e.t<=now).length};
 const card=(pi,mins,fresh,rtBy)=>{
   const [ai,t,ko]=P[pi],[nm,hd,col,ver]=A[ai];
   const id='p'+(uid++),lk=likes.has(pi),rtd=rtAt.has(pi);
   const lemmas=[...t.matchAll(RE)].map(m=>m[2]);
   const allSaved=lemmas.length&&lemmas.every(l=>saved[l]);
   const mine=P[pi][3]==='u';if(mine)mins=Math.max(0,Math.floor((Date.now()-P[pi][6])/60000));
-  const S=srnd(pi*31+5),r=thread(pi).length,rt=mine?S(6):S(300),lc=mine?S(40):S(4000)+(S(6)?0:S(40000));
+  const S=srnd(pi*31+5),r=thread(pi).length,rt=mine?engCnt(pi,'rt'):S(300),lc=mine?engCnt(pi,'lk'):S(4000)+(S(6)?0:S(40000));
   const ini=nm.replace(/[^A-Za-z가-힣]/g,'').slice(0,1).toUpperCase();
   return `<article class="post${fresh?' fresh':''}${rtBy?' hasrt':''}" id="${id}" data-p="${pi}">
 ${rtBy?`<div class="rtlab">${ICON.rt}<span>내가 리포스트함</span></div>`:''}<div class="av" style="background:${col}" data-u="${ai}" role="button" tabindex="0" aria-label="${esc(nm)} 프로필 보기">${esc(ini)}</div>
@@ -911,11 +984,11 @@ const applyView=()=>{
   $('prof').hidden=!p;$('pmore').hidden=!p;$('detail').hidden=!d;document.querySelector('header').style.display=(p||d)?'none':'';
   const tf=(p||d)?baseView==='feed':f;
   $('t-feed').setAttribute('aria-selected',tf);$('t-book').setAttribute('aria-selected',!tf);
-  $('n-home').classList.toggle('on',f);$('n-book').classList.toggle('on',b);
+  $('n-home').classList.toggle('on',f);$('n-book').classList.toggle('on',b);$('n-noti').classList.toggle('on',location.hash==='#notif');
   $('newpill').style.display=f?'':'none';
   $('fab').style.display=(f||p)?'':'none';
 };
-const leaveProfileHash=()=>{if(/^#([up]-|settings$)/.test(location.hash)){try{history.replaceState(null,'',location.pathname+location.search)}catch(e){location.hash=''}}};
+const leaveProfileHash=()=>{if(/^#([up]-|settings$|notif$)/.test(location.hash)){try{history.replaceState(null,'',location.pathname+location.search)}catch(e){location.hash=''}}};
 const show=v=>{
   if(OVL(view)){leaveProfileHash();prof=null;curPost=-1;fromApp=false;view=baseView;if(view===v){applyView();if(v==='book')renderBook();scrollTo(0,baseY);return}}
   if(v===view)return;
@@ -1016,6 +1089,7 @@ const route=()=>{
   if(m){const ai=A.findIndex(a=>a[1].replace(/_/g,'-')===m[1]);if(ai>=0)return renderProfile(ai)}
   const pm=/^#p-(\d+)$/.exec(location.hash);if(pm&&P[+pm[1]])return renderPost(+pm[1]);
   if(location.hash==='#settings')return renderSettings();
+  if(location.hash==='#notif')return renderNotif();
   closeProfile();
 };
 addEventListener('hashchange',route);
@@ -1078,17 +1152,171 @@ const renderSettings=()=>{
 <div id="blist">${bl.length?bl.map(([ai,hd])=>{const [nm,,col]=A[ai];return `<div class="brow"><div class="av" style="background:${col}" data-u="${ai}" role="button" tabindex="0" aria-label="${esc(nm)} 프로필 보기">${esc(initial(nm))}</div><div class="bi" data-u="${ai}"><b>${esc(nm)}</b><small>@${esc(hd)}</small></div><button class="fbtn on" data-unb="${ai}">차단 해제</button></div>`}).join(''):'<div class="sempty">차단한 계정이 없어요.</div>'}</div></section>
 <section class="sset" aria-labelledby="sh2"><h3 id="sh2">뮤트 단어 관리</h3><p class="snote">이 단어가 들어간 글은 피드, 답글, 인용, 퀴즈에서 숨겨져요. 영어는 단어 단위로 찾아요 (cat을 뮤트하면 cats는 숨기고 category는 그대로). 한국어는 글자가 포함되면 숨겨요. 내가 쓴 글은 숨기지 않아요.</p>
 <form id="mform"><input id="minp" maxlength="30" placeholder="뮤트할 단어 (예: deadline, 시험)" aria-label="뮤트할 단어" autocomplete="off"><button class="fbtn">추가</button></form>
-<div id="mwords">${muted.length?muted.map(w=>`<span>${esc(w)}<button data-unm="${esc(w)}" aria-label="${esc(w)} 뮤트 해제">✕</button></span>`).join(''):'<div class="sempty">뮤트한 단어가 없어요.</div>'}</div></section>`;
+<div id="mwords">${muted.length?muted.map(w=>`<span>${esc(w)}<button data-unm="${esc(w)}" aria-label="${esc(w)} 뮤트 해제">✕</button></span>`).join(''):'<div class="sempty">뮤트한 단어가 없어요.</div>'}</div></section>
+<section class="sset" aria-labelledby="sh4"><h3 id="sh4">알림</h3><p class="snote">내 글에 달린 답글·마음에 들어요·리포스트, 새 팔로워, 팔로우한 계정의 새 글, 오늘의 단어를 알려 드려요. 모두 앱 안에서 만든 가상 알림이에요.</p>
+<div class="stog"><span id="nl-on">알림 받기<small>끄면 알림 목록, 배지, 배너가 모두 멈춰요</small></span><button class="sw" id="nset-on" role="switch" aria-checked="${nset.on}" aria-labelledby="nl-on"></button></div>
+<div class="stog${nset.on?'':' dis'}"><span id="nl-push">휴대폰 알림창에도 보내기<small>다른 앱을 보고 있을 때 알림창에 떠요. 앱을 완전히 닫으면 오지 않고, 다음에 열 때 모아서 보여 줘요</small></span><button class="sw" id="nset-push" role="switch" aria-checked="${nset.push&&canPush()}" aria-labelledby="nl-push"></button></div>
+${[['reply','답글'],['like','마음에 들어요 · 리포스트'],['follow','새 팔로워'],['post','팔로우한 계정의 새 글 · 인기 글'],['word','오늘의 단어']].map(([k,l])=>`<div class="stog sub${nset.on?'':' dis'}"><span id="nl-${k}">${l}</span><button class="sw" data-nk="${k}" role="switch" aria-checked="${nset[k]}" aria-labelledby="nl-${k}"></button></div>`).join('')}
+<button class="fbtn ntest" id="ntest">테스트 알림 보내기</button></section>
+<section class="sset" aria-labelledby="sh3"><h3 id="sh3">문법 검사</h3><p class="snote">글을 쓸 때 문법·철자·표현을 검사해요. 스타일 항목은 소문자로 시작한 문장처럼 SNS에서는 흔하지만 표준 영어로는 틀린 표기예요.</p>
+<div class="stog"><span id="gsl">스타일 검사</span><button class="sw" id="gstyle" role="switch" aria-checked="${gStyleOn}" aria-labelledby="gsl"></button></div>
+<h3 style="font-size:15px;margin-top:14px">내 사전</h3><p class="snote">여기 있는 단어는 철자 오류로 표시하지 않아요. 글쓰기 문법 검사의 '내 사전에 추가'로 넣을 수 있어요.</p>
+<form id="dform"><input id="dinp" maxlength="30" placeholder="추가할 단어 (예: Jiwoo, tteokbokki)" aria-label="내 사전에 추가할 단어" autocomplete="off" spellcheck="false"><button class="fbtn">추가</button></form>
+<div id="dwords" class="mw2">${gDict.length?gDict.map(w=>`<span>${esc(w)}<button data-und="${esc(w)}" aria-label="${esc(w)} 내 사전에서 빼기">✕</button></span>`).join(''):'<div class="sempty">내 사전에 단어가 없어요.</div>'}</div></section>`;
+  $('nset-on').onclick=()=>{nset.on=!nset.on;saveNset();nBadge();renderSettings();toast(nset.on?'알림을 켰어요':'알림을 껐어요 · 배지와 배너도 표시하지 않아요')};
+  $('nset-push').onclick=async()=>{const want=!nset.push;const ok=await setPush(want);if(ok){renderSettings();toast(want?'휴대폰 알림창으로도 알려 드릴게요':'휴대폰 알림창 알림을 껐어요')}};
+  document.querySelectorAll('[data-nk]').forEach(b=>b.onclick=()=>{const k=b.dataset.nk;nset[k]=!nset[k];saveNset();nBadge();renderSettings()});
+  $('ntest').onclick=()=>{if(nset.push&&canPush()){sysNotify('Cwitude','테스트 알림이에요 · 이렇게 알림창에 떠요','cw-test');toast('테스트 알림을 보냈어요')}else nBanner('테스트 알림이에요','앱을 보고 있을 때는 이렇게 위쪽에 떠요')};
+  $('gstyle').onclick=()=>{setGStyle(!gStyleOn);renderSettings();toast(gStyleOn?'스타일 검사를 켰어요':'스타일 검사를 껐어요')};
+  $('dform').onsubmit=e=>{e.preventDefault();const v=$('dinp').value.replace(/[^A-Za-z'-]/g,'');if(!v)return toast('영어 단어만 넣을 수 있어요');addGDict(v);renderSettings();setTimeout(()=>{const i=$('dinp');i&&i.focus()},30)};
   $('sback').onclick=goBack;
   $('mform').onsubmit=e=>{e.preventDefault();const v=$('minp').value.replace(/[{}|]/g,'').trim();if(!v)return;setMute(v,true);setTimeout(()=>{const i=$('minp');i&&i.focus()},30)};
-  $('prof').onclick=e=>{const u=e.target.closest('[data-unb]');if(u)return setBlock(+u.dataset.unb,false);const m=e.target.closest('[data-unm]');if(m)return setMute(m.dataset.unm,false);const p=e.target.closest('#blist [data-u]');if(p)openProfile(+p.dataset.u)};
+  $('prof').onclick=e=>{const u=e.target.closest('[data-unb]');if(u)return setBlock(+u.dataset.unb,false);const m=e.target.closest('[data-unm]');if(m)return setMute(m.dataset.unm,false);const d=e.target.closest('[data-und]');if(d){gDict=gDict.filter(x=>x!==d.dataset.und);store.set('t900.gdict',gDict);gSync();return renderSettings()}const p=e.target.closest('#blist [data-u]');if(p)openProfile(+p.dataset.u)};
   scrollTo(0,keep);
 };
+
+// ---- 알림 ----
+const NSET_DEF={on:true,push:false,reply:true,like:true,follow:true,post:true,word:true};
+let nset=Object.assign({},NSET_DEF,store.get('t900.nset',{}));
+const saveNset=()=>store.set('t900.nset',nset);
+let nStart=store.get('t900.nstart',0);if(!nStart){nStart=Date.now()-3*3600e3;store.set('t900.nstart',nStart)}
+let nRead=store.get('t900.nread',nStart),nTick=store.get('t900.ntick',Date.now()),nTab='all';
+const dayKey=t=>{const d=new Date(t);return d.getFullYear()*10000+(d.getMonth()+1)*100+d.getDate()};
+const midnight=t=>{const d=new Date(t);d.setHours(0,0,0,0);return d.getTime()};
+
+const snip=(s,n=60)=>{s=plain(String(s||'')).replace(/\s+/g,' ').trim();return s.length>n?s.slice(0,n-1)+'…':s};
+const postsBy={};P.forEach((p,i)=>{if(p[3]!=='u')(postsBy[p[0]]=postsBy[p[0]]||[]).push(i)});
+const nEvents=()=>{const now=Date.now(),out=[];
+  // 내 글에 달린 반응
+  for(let pi=0;pi<P.length;pi++){const p=P[pi];if(p[3]!=='u'||p[7]||p[0]!==MY_ACC)continue;const ts=p[6],since=Math.floor((now-ts)/60000);
+    if(nset.reply)thread0(pi).forEach((o,k)=>{if(!okR(o))return;out.push({id:`r${ts}-${k}`,type:'reply',t:ts+(since-o.m)*60000,a:[o.a],pi,txt:o.en})});
+    const e=engOf(pi);
+    for(const [k,type] of [['lk','like'],['rt','rt']]){if(!nset.like)continue;const arr=e[k].filter(x=>x.t<=now&&!bAcc(x.a));if(!arr.length)continue;
+      const as=[...new Set(arr.map(x=>x.a).reverse())];out.push({id:`${type}${ts}-${arr.length}`,type,t:arr[arr.length-1].t,a:as,n:arr.length,pi})}}
+  // 날마다 오는 알림: 오늘의 단어, 팔로우한 계정의 새 글, 새 팔로워
+  const lemmas=Object.keys(LP).filter(l=>D[l]);
+  for(let day=Math.max(midnight(nStart),midnight(now)-6*864e5);day<=now;day+=864e5){const dm=midnight(day+3600e3),R=srnd(dayKey(dm)*7907+11);
+    const at=(h0,h1)=>dm+Math.floor((h0+R(1000)/1000*(h1-h0))*3600e3);
+    const wt=at(8.5,9.5),l=lemmas[R(lemmas.length)];
+    if(nset.word&&wt<=now&&wt>=nStart&&l&&!hidP(LP[l]))out.push({id:`w${dayKey(dm)}`,type:'word',t:wt,a:[],pi:LP[l],word:l});
+    const fl=[...follows].map(h=>A.findIndex(a=>a[1]===h)).filter(ai=>ai>=0&&postsBy[ai]&&!bAcc(ai));
+    const np=2+R(3);for(let k=0;k<np;k++){const t=at(10,23.5),useF=fl.length&&R(100)<70,ai=useF?fl[R(fl.length)]:RP[R(RP.length)],ps=postsBy[ai];
+      if(!ps||bAcc(ai)||t>now||t<nStart)continue;const pi=ps[R(ps.length)];if(hidP(pi)||P[pi][7])continue;
+      if(nset.post)out.push({id:`p${dayKey(dm)}-${k}`,type:'post',t,a:[ai],pi,fol:useF});}
+    const nf=R(100)<55?1:R(100)<30?2:0;for(let k=0;k<nf;k++){const t=at(9,23),ai=RP[R(RP.length)];if(t>now||t<nStart||bAcc(ai))continue;
+      if(nset.follow)out.push({id:`f${dayKey(dm)}-${k}`,type:'follow',t,a:[ai]});}
+  }
+  return out.filter(e=>e.t<=now&&e.t>=nStart-864e5).sort((x,y)=>y.t-x.t).slice(0,120)};
+const nUnread=()=>nset.on?nEvents().filter(e=>e.t>nRead).length:0;
+const NICO={reply:ICON.rep,like:ICON.lk,rt:ICON.rt,follow:'<svg viewBox="0 0 24 24"><circle cx="10" cy="8" r="4"/><path d="M3 21c0-4 3-7 7-7s7 3 7 7M19 8v6M16 11h6"/></svg>',post:'<svg viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.9 1.9 0 0 0 3.4 0"/></svg>',word:ICON.bm};
+const nName=ai=>esc(A[ai][0]);
+const nText=e=>{const cnt=e.n||e.a.length,who=e.a.length?`<b>${nName(e.a[0])}</b>`:'',more=cnt>1?` 님 외 ${cnt-1}명이`:' 님이';
+  switch(e.type){
+    case 'reply':return `${who} 님이 내 글에 답글을 남겼어요`;
+    case 'like':return `${who}${more} 내 글을 마음에 들어 해요`;
+    case 'rt':return `${who}${more} 내 글을 리포스트했어요`;
+    case 'follow':return `${who} 님이 나를 팔로우하기 시작했어요`;
+    case 'post':return e.fol?`팔로우한 ${who} 님이 새 글을 올렸어요`:`${who} 님의 글이 인기 있어요`;
+    case 'word':return `오늘의 단어 · <b>${esc(e.word)}</b> ${esc(short(e.word))}`}};
+const nPlain=e=>nText(e).replace(/<[^>]+>/g,'').replace(/&amp;/g,'&').replace(/&#39;/g,"'").replace(/&quot;/g,'"').replace(/&lt;/g,'<').replace(/&gt;/g,'>');
+const nSub=e=>e.type==='reply'?snip(e.txt,80):e.type==='follow'?'@'+A[e.a[0]][1]:e.type==='word'?'이 단어가 쓰인 글 보기':snip(P[e.pi][1]);
+const nBadge=()=>{const n=nUnread(),b=$('nbadge');b.textContent=n>9?'9+':n;b.hidden=!n;$('n-noti').setAttribute('aria-label',n?`알림, 읽지 않은 알림 ${n}개`:'알림')};
+const renderNotif=()=>{
+  if(!OVL(view)){baseView=view;baseY=scrollY;if(view==='feed')feedY=scrollY}
+  view='profile';prof=null;curPost=-1;applyView();$('pmore').hidden=true;$('fab').style.display='none';$('n-noti').classList.add('on');
+  const ev=nset.on?nEvents():[],list=nTab==='reply'?ev.filter(e=>e.type==='reply'):ev,prevRead=nRead;
+  const row=e=>{const unread=e.t>prevRead,avs=e.a.slice(0,6).map(ai=>`<span class="av nava" style="background:${A[ai][2]}" data-u="${ai}" aria-hidden="true">${esc(initial(A[ai][0]))}</span>`).join('');
+    return `<button class="nrow${unread?' unread':''}" data-nid="${esc(e.id)}"><span class="nic n-${e.type}">${NICO[e.type]}</span><span class="nb">${avs?`<span class="navs">${avs}</span>`:''}<span class="ntx">${nText(e)} <time>${ago(Math.floor((Date.now()-e.t)/60000))}</time></span><span class="nsub">${esc(nSub(e))}</span></span>${unread?'<span class="ndot" aria-label="읽지 않음"></span>':''}</button>`};
+  $('prof').innerHTML=`<div class="pbar"><button id="nback" aria-label="뒤로 가기"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M15 5l-7 7 7 7"/></svg></button><div style="flex:1"><b>알림</b><small>${nset.on?`새 알림 ${ev.filter(e=>e.t>prevRead).length}개`:'알림이 꺼져 있어요'}</small></div><button id="nset" aria-label="알림 설정"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></div>
+${nset.on?`<div class="ntabs" role="tablist"><button role="tab" data-nt="all" aria-selected="${nTab==='all'}">전체</button><button role="tab" data-nt="reply" aria-selected="${nTab==='reply'}">답글</button></div>
+<div id="nlist">${list.length?list.map(row).join(''):`<div class="sempty nempty">${nTab==='reply'?'아직 받은 답글이 없어요.<br>영어로 글을 쓰면 다른 계정들이 답글을 달아요 ✍️':'아직 알림이 없어요.'}</div>`}</div>`
+ :`<div class="sempty nempty">알림을 꺼 두었어요.<br><button class="fbtn" id="non">알림 켜기</button></div>`}`;
+  {const nb=$('nbanner');nb.classList.remove('on');nb.hidden=true}
+  $('prof').onclick=null;$('nback').onclick=goBack;$('nset').onclick=openSettings;
+  const on=$('non');if(on)on.onclick=()=>{nset.on=true;saveNset();renderNotif();nBadge()};
+  nRead=Date.now();store.set('t900.nread',nRead);nTick=Math.max(nTick,nRead);store.set('t900.ntick',nTick);nBadge();
+  scrollTo(0,0)};
+$('prof').addEventListener('click',e=>{if(location.hash!=='#notif')return;
+  const t=e.target.closest('[data-nt]');if(t){nTab=t.dataset.nt;renderNotif();return}
+  const r=e.target.closest('[data-nid]');if(!r)return;const ev=nEvents().find(x=>x.id===r.dataset.nid);if(!ev)return;
+  if(ev.type==='follow')openProfile(ev.a[0]);else if(P[ev.pi])openPost(ev.pi)});
+const openNotif=()=>{if(location.hash==='#notif'){route();return}fromApp=true;location.hash='notif'};
+$('n-noti').onclick=openNotif;
+// 새 알림 확인: 앱을 보고 있으면 위쪽 배너, 다른 앱을 보고 있으면 휴대폰 알림창
+let nbT=0;
+const nBanner=(txt,sub)=>{const b=$('nbanner');b.querySelector('b').textContent=txt;b.querySelector('small').textContent=sub||'';b.hidden=false;requestAnimationFrame(()=>b.classList.add('on'));clearTimeout(nbT);nbT=setTimeout(()=>{b.classList.remove('on');setTimeout(()=>{b.hidden=true},250)},4200)};
+$('nbanner').onclick=()=>{$('nbanner').classList.remove('on');$('nbanner').hidden=true;openNotif()};
+const canPush=()=>'Notification' in window&&Notification.permission==='granted'&&'serviceWorker' in navigator&&/^https?:$/.test(location.protocol);
+const sysNotify=(title,body,tag)=>{if(!canPush())return false;navigator.serviceWorker.ready.then(r=>r.showNotification(title,{body,icon:'icon-192.png',badge:'icon-192.png',tag,data:{h:'#notif'}})).catch(()=>{});return true};
+const nCheck=(first)=>{if(!nset.on){nBadge();return}
+  const now=Date.now(),fresh=nEvents().filter(e=>e.t>nTick&&e.t<=now&&e.t>nRead);nTick=now;store.set('t900.ntick',nTick);nBadge();
+  if(location.hash==='#notif'&&!document.hidden&&fresh.length){renderNotif();return}
+  if(!fresh.length)return;
+  if(document.hidden){if(nset.push){if(fresh.length===1)sysNotify('Cwitude',nPlain(fresh[0])+(fresh[0].type==='reply'?' · '+snip(fresh[0].txt,60):''),fresh[0].id);else sysNotify('Cwitude',`새 알림 ${fresh.length}개 · ${nPlain(fresh[0])}`,'cw-batch')}}
+  else if(first)nBanner(`앱을 닫은 동안 알림 ${fresh.length}개가 왔어요`,nPlain(fresh[0]));
+  else nBanner(nPlain(fresh[0]),fresh.length>1?`외 ${fresh.length-1}개`:nSub(fresh[0]))};
+setInterval(()=>nCheck(false),20000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)nCheck(false)});
+if('serviceWorker' in navigator)navigator.serviceWorker.addEventListener('message',e=>{if(e.data&&e.data.go)location.hash=e.data.go.replace(/^#/,'')});
+if(/^#notif$/.test(location.hash)===false&&new URLSearchParams(location.search).get('n')==='1'){location.hash='notif'}
+nBadge();setTimeout(()=>nCheck(true),1500);
+const setPush=async on=>{if(!on){nset.push=false;saveNset();return true}
+  if(!('Notification' in window)){toast('이 브라우저는 알림창 알림을 지원하지 않아요');return false}
+  if(!/^https?:$/.test(location.protocol)){toast('설치한 앱(웹 주소)에서만 알림창 알림을 쓸 수 있어요');return false}
+  let p=Notification.permission;if(p==='default')p=await Notification.requestPermission();
+  if(p!=='granted'){toast('알림 권한이 꺼져 있어요 · 휴대폰 설정 → 앱 → Cwitude → 알림에서 켜 주세요');return false}
+  nset.push=true;saveNset();return true};
 
 // ---- 글쓰기 ----
 const EMO=['😂','🥲','😭','😎','🤯','🔥','💀','✨','📚','☕','🐈','🎉'];
 $('cemo').innerHTML=EMO.map(e=>`<button type="button" data-e="${e}" aria-label="${e} 넣기">${e}</button>`).join('');
+// ---- 문법 검사 ----
+const GT={gram:['문법','gk-g'],spell:['철자','gk-s'],word:['표현','gk-w'],style:['스타일','gk-y'],hint:['참고','gk-h']};
+let gTimer=0,GLIST=[],GIGN=new Set(),gDict=store.get('t900.gdict',[]),gStyleOn=store.get('t900.gstyle',true),lexState=0;
+const gKey=o=>o.type+'|'+o.bad.trim().toLowerCase();
+const gOpt=()=>({ignore:GIGN,noStyle:!gStyleOn});
+const gSync=()=>{window.Grammar&&Grammar.setPersonal&&Grammar.setPersonal(gDict)};gSync();
+// 사전(lexicon.js)은 글쓰기를 처음 열 때만 불러와요
+const loadLexicon=()=>{if(lexState||!window.Grammar||!Grammar.setLexicon)return;lexState=1;
+  const go=()=>{const m=new Map();for(const [f,str] of Object.entries(window.LEXICON||{}))for(const w of str.split(' '))if(w&&!(m.get(w)>=+f))m.set(w,+f);
+    for(const k of Object.keys(D))for(const w of k.toLowerCase().split(/[^a-z]+/))if(w.length>1&&!(m.get(w)>=5))m.set(w,5);
+    for(const p of P)if(typeof p[1]==='string')for(const w of p[1].replace(RE,'$1').toLowerCase().match(/[a-z]+/g)||[])if(!m.has(w))m.set(w,1);
+    Grammar.setLexicon(m);lexState=2;if($('csheet').classList.contains('on'))renderGrammar()};
+  if(window.LEXICON)return go();const sc=document.createElement('script');sc.src='lexicon.js';sc.onload=go;sc.onerror=()=>{lexState=0};document.head.appendChild(sc)};
+const gMirror=()=>{const t=$('ctext'),m=$('cmirror'),v=t.value;let h='',p=0;
+  for(const o of GLIST){if(o.type==='hint'||o.s<p)continue;h+=esc(v.slice(p,o.s))+`<mark class="u-${o.type}">${esc(v.slice(o.s,o.e))}</mark>`;p=o.e}
+  m.innerHTML=h+esc(v.slice(p))+'\n';m.scrollTop=t.scrollTop};
+const gShow=(o,v)=>{if(o.fix!=null&&(o.bad.trim()===o.fix.trim()||!/\w/.test(o.bad))){const a=(v.slice(0,o.s).match(/\S*$/)||[''])[0],z=(v.slice(o.e).match(/^\S*/)||[''])[0],vis=x=>x.replace(/ {2,}/g,m=>'·'.repeat(m.length));return [vis(a+o.bad+z),vis(a+o.fix+z)]}return [o.bad.trim()||'␣',o.fix==null?null:(o.fix.trim()||'(삭제)')]};
+const gItem=(o,i,v='')=>{const [sb,sf]=gShow(o,v),canDict=o.type==='spell'&&/^[A-Za-z][A-Za-z'-]*$/.test(o.bad.trim());return `<li class="gi"><span class="gk ${GT[o.type][1]}">${GT[o.type][0]}</span><div class="gb"><div class="gx"><s>${esc(sb)}</s>${sf!=null?` → <b>${esc(sf)}</b>`:''}</div><div class="gm">${o.type==='style'?'<em class="gsty">*스타일*</em> ':''}${esc(o.msg)}</div>${o.type==='style'?'<div class="gm2">표준 영어로는 틀린 표기예요. SNS 글에서는 흔히 쓰여요.</div>':''}${o.type!=='hint'?`<div class="gacts"><button data-gign="${i}" aria-label="${esc(o.bad.trim())} 무시하기">무시</button>${canDict?`<button data-gdict="${i}" aria-label="${esc(o.bad.trim())}을 내 사전에 추가">내 사전에 추가</button>`:''}</div>`:''}</div>${o.fix!=null?`<button class="gfix" data-gi="${i}" aria-label="${esc(o.bad.trim())}을 ${esc(o.fix.trim())}로 고치기">고치기</button>`:`<button class="gfind" data-gi="${i}" aria-label="글에서 위치 보기">위치</button>`}</li>`};
+const renderGrammar=()=>{const box=$('gcheck'),v=$('ctext').value;
+  if(!window.Grammar||!v.trim()){box.hidden=true;box.innerHTML='';GLIST=[];gMirror();return}
+  GLIST=Grammar.check(v,gOpt());gMirror();const main=GLIST.map((o,i)=>[o,i]).filter(([o])=>o.type!=='hint'),hint=GLIST.map((o,i)=>[o,i]).filter(([o])=>o.type==='hint');
+  const nSty=main.filter(([o])=>o.type==='style').length,nCore=main.length-nSty;
+  const canAll=main.some(([o])=>o.fix!=null),canCore=nSty&&main.some(([o])=>o.fix!=null&&o.type!=='style');
+  const tog=`<button class="gtog" data-gtog aria-pressed="${!gStyleOn}">${gStyleOn?'스타일 검사 끄기':'스타일 검사 켜기'}</button>`;
+  box.hidden=false;
+  box.innerHTML=(main.length?`<div class="gh">✍️ 문법 검사 · 고칠 곳 ${main.length}개${nSty?` <small class="gsub">(${nCore?`문법·철자·표현 ${nCore} · `:''}스타일 ${nSty})</small>`:''}${tog}</div>
+<div class="gbtns">${canAll?`<button class="gall" data-gall="all">모두 고치기</button>`:''}${canCore?'<button class="gall2" data-gall="core">스타일은 두고 고치기</button>':''}</div><ul>${main.map(([o,i])=>gItem(o,i,v)).join('')}</ul>`
+      :`<div class="gh ok">✍️ 문법 검사 · 문제를 찾지 못했어요 ✓${tog}</div>`)
+    +(hint.length?`<details><summary>참고 ${hint.length}개 (틀린 건 아니에요)</summary><ul>${hint.map(([o,i])=>gItem(o,i,v)).join('')}</ul></details>`:'')
+    +(GIGN.size?`<div class="gign">이 글에서 무시한 항목 ${GIGN.size}개<button data-gunign>다시 보기</button></div>`:'')
+    +`<div class="gnote">기본 규칙으로 검사해서 모든 오류를 잡지는 못해요.${gStyleOn?'':' 스타일 검사는 꺼져 있어요.'}</div>`};
+const runGrammar=()=>{clearTimeout(gTimer);gMirror();gTimer=setTimeout(renderGrammar,250)};
+const addGDict=w=>{w=w.trim().toLowerCase();if(!w||gDict.includes(w))return;gDict.push(w);store.set('t900.gdict',gDict);gSync()};
+const setGStyle=on=>{gStyleOn=on;store.set('t900.gstyle',on)};
+$('ctext').addEventListener('scroll',()=>{$('cmirror').scrollTop=$('ctext').scrollTop});
+if(window.ResizeObserver)new ResizeObserver(()=>{$('cmirror').scrollTop=$('ctext').scrollTop}).observe($('ctext'));
+$('gcheck').addEventListener('click',e=>{const t=$('ctext');
+  if(e.target.closest('[data-gtog]')){setGStyle(!gStyleOn);renderGrammar();toast(gStyleOn?'스타일 검사를 켰어요':'스타일 검사를 껐어요 · 설정에서 다시 켤 수 있어요');return}
+  if(e.target.closest('[data-gunign]')){GIGN.clear();renderGrammar();return}
+  const ig=e.target.closest('[data-gign]');if(ig){const o=GLIST[+ig.dataset.gign];if(o){GIGN.add(gKey(o));renderGrammar();toast(`'${o.bad.trim()}' 항목을 이 글에서 무시해요`)}return}
+  const dc=e.target.closest('[data-gdict]');if(dc){const o=GLIST[+dc.dataset.gdict];if(o){addGDict(o.bad);renderGrammar();toast(`'${o.bad.trim().toLowerCase()}'를 내 사전에 추가했어요`)}return}
+  const ga=e.target.closest('[data-gall]');if(ga){const all=ga.dataset.gall==='all';t.value=Grammar.fixAll(t.value,all?['gram','spell','word','style']:['gram','spell','word'],gOpt());cUpdate();renderGrammar();t.focus();toast(all?'고칠 수 있는 곳을 모두 고쳤어요':'스타일은 그대로 두고 고쳤어요');return}
+  const b=e.target.closest('[data-gi]');if(!b)return;const o=GLIST[+b.dataset.gi];if(!o)return;
+  if(b.classList.contains('gfix')){t.value=Grammar.applyFix(t.value,o);const p=o.s+o.fix.length;cUpdate();renderGrammar();t.focus();t.setSelectionRange(p,p)}
+  else{t.focus();t.setSelectionRange(o.s,o.e)}});
 const cUpdate=()=>{
+  runGrammar();
   const v=$('ctext').value.replace(/[{}|]/g,''),n=v.length,left=140-n;
   $('ccount').textContent=left;$('ccount').className=left<0?'over':left<20?'warn':'';
   $('cpost').disabled=!v.trim()||left<0;
@@ -1096,7 +1324,7 @@ const cUpdate=()=>{
   $('cwords').innerHTML=found.length?found.map(l=>`<span>${esc(l)} <em>${esc(short(l))}</em></span>`).join(''):'';
   store.set('t900.draft',{t:$('ctext').value,ko:$('cko').value});
 };
-const openCompose=()=>{const d=store.get('t900.draft',{t:'',ko:''});$('ctext').value=d.t||'';$('cko').value=d.ko||'';$('cav').textContent=initial(myName)||'나';cUpdate();
+const openCompose=()=>{const d=store.get('t900.draft',{t:'',ko:''});$('ctext').value=d.t||'';$('cko').value=d.ko||'';$('cav').textContent=initial(myName)||'나';cUpdate();loadLexicon();
   $('cdim').classList.add('on');$('csheet').classList.add('on');setTimeout(()=>$('ctext').focus(),60)};
 const closeCompose=()=>{$('cdim').classList.remove('on');$('csheet').classList.remove('on')};
 $('fab').onclick=openCompose;$('ccancel').onclick=closeCompose;$('cdim').onclick=closeCompose;
@@ -1106,13 +1334,14 @@ $('cemo').addEventListener('click',e=>{const b=e.target.closest('[data-e]');if(!
 $('cpost').onclick=()=>{
   const txt=$('ctext').value.replace(/[{}|]/g,'').trim();if(!txt||txt.length>140)return;
   const ko=$('cko').value.trim(),ts=Date.now();
-  myPosts.push({t:txt,ko,ts});store.set('t900.myposts',myPosts);store.set('t900.draft',{t:'',ko:''});
+  const gopt=gOpt();myPosts.push({t:txt,ko,ts});store.set('t900.myposts',myPosts);store.set('t900.draft',{t:'',ko:''});
   const marked=autoMark(txt);P.push([MY_ACC,marked,ko,'u',null,null,ts]);const pi=P.length-1;LB[pi]=lenOf(pi);
   const found=[...new Set([...marked.matchAll(RE)].map(m=>m[2]))];found.forEach(l=>{if(!(l in LP))LP[l]=pi});
   closeCompose();
   if(view==='profile'&&prof&&prof.isMe){renderProfile(MY_ACC)}
   else{show('feed');scrollTo(0,0);feed.insertAdjacentHTML('afterbegin',card(pi,0,true))}
-  toast(found.length?`게시했어요 · 단어 ${found.length}개를 찾았어요`:'게시했어요');
+  GIGN=new Set();const gl=window.Grammar?Grammar.check(txt,gopt).filter(o=>o.type!=='hint'):[],gs=gl.filter(o=>o.type==='style').length,gi=gl.length;
+  toast((found.length?`게시했어요 · 단어 ${found.length}개`:'게시했어요')+(gi?` · 고칠 곳 ${gi}개가 남아 있었어요${gs?` (스타일 ${gs}개)`:''}`:' · 문법 검사 통과 ✓'));
 };
 $('meav').textContent=initial(myName)||'나';$('meav').onclick=()=>openProfile(MY_ACC);
 
