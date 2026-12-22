@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
 <title>Cwitude</title>
 <meta name="claude:search" content="Cwitude: 트위터와 비슷한 피드 형식(작성자 프로필, 다른 사용자의 답글과 리포스트 버튼을 길게 눌러 보는 인용, IT 개발자 글, 자격증 기출 유형 연습 문제, 무선통신(포네틱 코드·모스 부호) 글, 이모지 섞인 재미있는 글, 가상의 아이돌·애니·소설 팬 트윗, 토플 학술 어휘, 심리학·다크 심리학·설득·경제·법학·국제법·과학·의학 분야별 잡지식 필터, 직접 영어 글을 쓰면 단어를 자동으로 찾아 주는 글쓰기 기능 포함)의 토익 900점·GRE·편입 대비 영어 단어장 웹앱. 청록색(#00AEDD) 테마. 단어 퀴즈 투표, 유머 글, 고양이·게임 같은 일상 잡담 글이 중간중간 섞여 나온다. 위로 당겨 새로고침하면 랜덤 비즈니스 영어 문장이 새 게시물로 올라오고, 아래로 스크롤하면 끝없이 이어진다. 파란색 단어를 누르면 뜻·품사·발음 시트가 열리고 단어장에 저장할 수 있다. 오프라인에서도 동작하는 PWA.">
 <meta name="theme-color" content="#00AEDD">
@@ -50,7 +50,7 @@ header{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 8
     <button role="tab" id="t-feed" aria-selected="true">추천</button>
     <button role="tab" id="t-book" aria-selected="false">내 단어장 <span id="cnt"></span></button>
   </div>
-  <div class="chips" id="chips"><button data-m="all">전체</button><button data-m="t">토익</button><button data-m="f">토플</button><button data-m="g">GRE</button><button data-m="p">편입</button><button data-m="d">IT</button><button data-m="e">자격증</button><button data-m="r">무선</button><button data-m="n">줄임말</button><button data-m="psy">심리학</button><button data-m="dark">다크 심리학</button><button data-m="crim">수사 심리</button><button data-m="pers">설득</button><button data-m="econ">경제</button><button data-m="law">법학</button><button data-m="intl">국제법</button><button data-m="sci">과학</button><button data-m="med">의학</button><button data-m="mus">음악</button><button data-m="art">예술</button><button data-m="hist">역사</button></div>
+  <div class="chips" id="chips"><button data-m="all">전체</button><button data-m="t">토익</button><button data-m="f">토플</button><button data-m="g">GRE</button><button data-m="p">편입</button><button data-m="gov">공무원</button><button data-m="it">IT</button><button data-m="soc">사회학</button><button data-m="law">법학</button><button data-m="sci">과학</button><button data-m="hum">인문학</button></div>
 </header>
 
 <style>
@@ -166,7 +166,7 @@ header{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 8
 .ptab span{padding:14px 16px 11px;font-weight:800;border-bottom:3px solid var(--brand);margin-left:16px}
 .ptab button{flex:1;padding:14px 8px 11px;font-weight:700;color:var(--sub);border-bottom:3px solid transparent;font-size:15px}
 .ptab button[aria-selected=true]{color:var(--ink);font-weight:800;border-bottom-color:var(--brand)}
-.ptab button:hover{background:var(--hover)}
+@media(hover:hover){.ptab button:hover{background:var(--hover)}}
 .post.hasrt{flex-wrap:wrap;row-gap:0}.post.hasrt>.body{flex:1;min-width:0}
 .rtlab{flex-basis:100%;display:flex;align-items:center;gap:6px;margin:-2px 0 6px 34px;color:var(--sub);font-size:13px;font-weight:700}
 .rtlab svg{width:15px;height:15px}
@@ -183,19 +183,26 @@ header{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 8
 .rto span[data-u]{color:var(--blue);cursor:pointer}
 .rto .opb{margin-right:4px}
 .opb{flex:none;font-size:11px;font-weight:800;color:var(--onb);background:var(--brand);border-radius:4px;padding:0 5px}
-.reply .acts{justify-content:flex-start;gap:28px}
+.reply .acts{justify-content:space-between;max-width:380px}
+.reply .acts .rdel{margin-left:6px}
+.xorig{color:var(--blue);font-size:13.5px;padding:0}
+.rctx{margin:7px 0 5px;padding:0 10px;border-left:3px solid var(--line);color:var(--sub);font-size:13.5px;line-height:1.4;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.ptab button{font-size:14.5px;padding-left:4px;padding-right:4px;white-space:nowrap}
+.reply.xp .txt{cursor:pointer}
 .reply .txt{cursor:default}
 .reply.nest{position:relative;padding-left:var(--ind)}.reply.d1{--ind:44px}.reply.d2{--ind:68px}.reply.d3{--ind:88px}
 .reply.nest::before{content:'';position:absolute;left:calc(var(--ind) - 16px);top:0;bottom:0;width:2px;border-radius:2px;background:color-mix(in srgb,var(--brand) 35%,var(--line))}
 .reply.rnew{animation:rflash 2.6s ease-out}@keyframes rflash{from{background:color-mix(in srgb,var(--brand) 24%,transparent)}to{background:transparent}}
-.reply .acts .rp{display:flex;align-items:center;gap:6px;color:var(--sub);font-size:13px}.reply .acts .rp svg{width:18px;height:18px}
+.acts .rp:hover{color:var(--brand)}
 .reply .acts .rp:hover{color:var(--brand)}
 .reply .acts .rdel{margin-left:auto;font-size:13px;color:var(--sub);padding:0 4px}.reply .acts .rdel.sure{color:#f4245e;font-weight:700}
 .rbar{display:flex;align-items:center;gap:12px;width:100%;padding:10px 16px;border-bottom:1px solid var(--line);text-align:left;color:var(--sub)}
 .rbar .av{width:36px;height:36px;font-size:15px;flex:none}.rbar .ph{flex:1;font-size:15.5px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .rbar b{flex:none;background:var(--brand);color:var(--onb);border-radius:999px;padding:7px 16px;font-size:14px;opacity:.75}
 #cto{margin:0 0 10px;padding:10px 12px;border-radius:12px;background:var(--tint);font-size:13.5px;color:var(--sub);border-left:3px solid var(--brand)}
-#cto b{color:var(--blue)}#cto p{margin:5px 0 0;color:var(--ink);font-size:14.5px;line-height:1.4;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+#cto b{color:var(--blue)}#cto p{margin:3px 0 0;color:var(--ink);font-size:14px;line-height:1.35;overflow:hidden;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical}
+#cto{padding:8px 12px;margin-bottom:8px}
+#csheet.kb .emo{display:none}
 .qbox{margin-top:10px;border:1px solid var(--line);border-radius:14px;padding:10px 12px;cursor:pointer}
 .qbox:hover{background:var(--hover)}
 .qmeta{display:flex;align-items:center;gap:5px;white-space:nowrap;overflow:hidden;color:var(--sub);font-size:14px}
@@ -516,6 +523,7 @@ nav button{position:relative}
 <script src="art.js"></script>
 <script src="crime.js"></script>
 <script src="more.js"></script>
+<script src="gov.js"></script>
 <script src="grammar.js"></script>
 <script src="convo.js"></script>
 <script>
@@ -527,12 +535,12 @@ const A=window.ACCOUNTS,TD=window.DICT,GD=window.GRE_DICT||{},CD=window.CASUAL_D
 // 잡지식 용어는 처음 등장한 글의 분야로 분류
 const TSUBS=new Set(['psy','dark','crim','pers','econ','law','intl','sci','med','mus','art','hist','crim']),KSUB={};
 [...(window.TRIVIA_POSTS||[]),...(window.TRIVIA2_POSTS||[]),...(window.CULTURE_POSTS||[]),...(window.CRIME_POSTS||[])].forEach(p=>{for(const m of p[1].matchAll(/\{([^|}]+)\|([^}]+)\}/g))if(m[2] in KD&&!KSUB[m[2]])KSUB[m[2]]=p[3]});
-const OD=window.ONOMA_DICT||{},SD=window.SLANG_DICT||{};
-const D=Object.assign({},SD,OD,KD,FD,RD,DD,PD,CD,GD,TD);
-const KIND=l=>l in TD?'t':l in GD?'g':l in PD?'p':l in FD?'f':l in DD?'d':l in RD?'r':l in KD?(KSUB[l]||'sci'):l in OD?'o':l in SD?'n':'c';
-const TAGN={t:'TOEIC',f:'TOEFL',g:'GRE',p:'편입',d:'IT',r:'무선',n:'줄임말·신조어',psy:'심리학',dark:'다크 심리학',crim:'수사 심리',pers:'설득',econ:'경제',law:'법학',intl:'국제법',sci:'과학',med:'의학',mus:'음악',art:'예술',hist:'역사',o:'의성어·감탄사',c:'일상'};
+const OD=window.ONOMA_DICT||{},SD=window.SLANG_DICT||{},GOVD=window.GOV_DICT||{};
+const D=Object.assign({},GOVD,SD,OD,KD,FD,RD,DD,PD,CD,GD,TD);
+const KIND=l=>l in TD?'t':l in GD?'g':l in PD?'p':l in FD?'f':l in DD?'d':l in RD?'r':l in KD?(KSUB[l]||'sci'):l in OD?'o':l in SD?'n':l in GOVD?'gov':'c';
+const TAGN={gov:'공무원',t:'TOEIC',f:'TOEFL',g:'GRE',p:'편입',d:'IT',r:'무선',n:'줄임말·신조어',psy:'심리학',dark:'다크 심리학',crim:'수사 심리',pers:'설득',econ:'경제',law:'법학',intl:'국제법',sci:'과학',med:'의학',mus:'음악',art:'예술',hist:'역사',o:'의성어·감탄사',c:'일상'};
 // 토익 글을 맨 앞에 두어, 예전에 저장한 단어의 글 번호가 그대로 유지되게 함
-const P=[...window.POSTS.map(p=>[...p,'t']),...(window.GRE_POSTS||[]).map(p=>[...p,'g']),...(window.FUN_POSTS||[]).map(p=>[...p,'h']),...(window.CASUAL_POSTS||[]).map(p=>[...p,'c']),...(window.LONG_POSTS||[]).map(([k,a,t,ko])=>[a,t,ko,k]),...(window.PY_POSTS||[]).map(p=>[...p,'p']),...(window.SOCIAL_POSTS||[]).map(p=>[...p,'c']),...(window.DEV_POSTS||[]).map(([a,t,ko,r])=>[a,t,ko,'d',r||null,null]),...(window.SPICY_POSTS||[]).map(([k,a,t,ko,r,q])=>[a,t,ko,k,r||null,q||null]),...(window.CERT_POSTS||[]).map(p=>[...p,'e']),...(window.RADIO_POSTS||[]).map(p=>[...p,'r']),...(window.FUN2_POSTS||[]).map(([k,a,t,ko])=>[a,t,ko,k]),...(window.ONOMA_POSTS||[]).map(([k,a,t,ko])=>[a,t,ko,k]),...(window.VOCAB2_POSTS||[]).map(([k,a,t,ko])=>[a,t,ko,k]),...(window.VOCAB3_POSTS||[]).map(([k,a,t,ko])=>[a,t,ko,k]),...(window.VOCAB4_POSTS||[]).map(([k,a,t,ko])=>[a,t,ko,k]),...(window.SLANG_POSTS||[]).map(([a,t,ko])=>[a,t,ko,'n']),...(window.VOCAB5_POSTS||[]).map(([k,a,t,ko])=>[a,t,ko,k]),...(window.VOCAB6_POSTS||[]).map(([k,a,t,ko])=>[a,t,ko,k]),...(window.PHRASE_POSTS||[]).map(([k,a,t,ko])=>[a,t,ko,k]),...(window.MORE_POSTS||[]).map(([k,a,t,ko])=>[a,t,ko,k]),...(window.ART_POSTS||[]).map(([k,a,art,t,ko,alt])=>[a,t,ko,k,null,null,null,null,null,art,alt]),...[...(window.TRIVIA_POSTS||[]),...(window.TRIVIA2_POSTS||[]),...(window.CULTURE_POSTS||[]),...(window.CRIME_POSTS||[])].map(([a,t,ko,sub])=>[a,t,ko,sub])];
+const P=[...window.POSTS.map(p=>[...p,'t']),...(window.GRE_POSTS||[]).map(p=>[...p,'g']),...(window.FUN_POSTS||[]).map(p=>[...p,'h']),...(window.CASUAL_POSTS||[]).map(p=>[...p,'c']),...(window.LONG_POSTS||[]).map(([k,a,t,ko])=>[a,t,ko,k]),...(window.PY_POSTS||[]).map(p=>[...p,'p']),...(window.SOCIAL_POSTS||[]).map(p=>[...p,'c']),...(window.DEV_POSTS||[]).map(([a,t,ko,r])=>[a,t,ko,'d',r||null,null]),...(window.SPICY_POSTS||[]).map(([k,a,t,ko,r,q])=>[a,t,ko,k,r||null,q||null]),...(window.CERT_POSTS||[]).map(p=>[...p,'e']),...(window.RADIO_POSTS||[]).map(p=>[...p,'r']),...(window.FUN2_POSTS||[]).map(([k,a,t,ko])=>[a,t,ko,k]),...(window.ONOMA_POSTS||[]).map(([k,a,t,ko])=>[a,t,ko,k]),...(window.VOCAB2_POSTS||[]).map(([k,a,t,ko])=>[a,t,ko,k]),...(window.VOCAB3_POSTS||[]).map(([k,a,t,ko])=>[a,t,ko,k]),...(window.VOCAB4_POSTS||[]).map(([k,a,t,ko])=>[a,t,ko,k]),...(window.SLANG_POSTS||[]).map(([a,t,ko])=>[a,t,ko,'n']),...(window.VOCAB5_POSTS||[]).map(([k,a,t,ko])=>[a,t,ko,k]),...(window.VOCAB6_POSTS||[]).map(([k,a,t,ko])=>[a,t,ko,k]),...(window.PHRASE_POSTS||[]).map(([k,a,t,ko])=>[a,t,ko,k]),...(window.MORE_POSTS||[]).map(([k,a,t,ko])=>[a,t,ko,k]),...(window.ART_POSTS||[]).map(([k,a,art,t,ko,alt])=>[a,t,ko,k,null,null,null,null,null,art,alt]),...[...(window.TRIVIA_POSTS||[]),...(window.TRIVIA2_POSTS||[]),...(window.CULTURE_POSTS||[]),...(window.CRIME_POSTS||[])].map(([a,t,ko,sub])=>[a,t,ko,sub]),...(window.GOV_POSTS||[]).map(p=>[...p,'gov'])];
 // ---- 내 계정과 내가 쓴 글 ----
 let myName=store.get('t900.myname','나');
 A.push([myName,'me','#00AEDD',0]);const MY_ACC=A.length-1;
@@ -576,9 +584,12 @@ const buildMute=()=>{MRX=muted.length?new RegExp(muted.map(w=>/^[A-Za-z]/.test(w
 const mHit=(en,ko)=>{if(!MRX||!en)return false;const lem=[...String(en).matchAll(/\{([^|}]+)\|([^}]+)\}/g)].map(m=>m[2]).join(' | ');return MRX.test(String(en).replace(/\{([^|}]+)\|([^}]+)\}/g,'$1')+' | '+lem+' | '+(ko||''))};
 
 // ---- 셔플 덱: 한 바퀴 다 돌 때까지 같은 문장 반복 없음 ----
-let mode=store.get('t900.mode','all');if(!['all','t','f','g','p','d','e','r','n','psy','dark','pers','econ','law','intl','sci','med','mus','art','hist'].includes(mode))mode='all';
-const wInMode=k=>mode==='e'?k==='d':inMode(k);
-const inMode=k=>mode==='all'||k===mode;
+// 위쪽 필터: 여러 분야를 묶은 카테고리
+const GROUPS={it:['d','e','r'],soc:['psy','dark','crim','pers'],law:['econ','law','intl'],sci:['sci','med'],hum:['n','mus','art','hist']};
+const OLD2G={};for(const [g,ks] of Object.entries(GROUPS))ks.forEach(k=>{OLD2G[k]=g});
+let mode=store.get('t900.mode','all');if(OLD2G[mode])mode=OLD2G[mode];if(!['all','t','f','g','p','gov',...Object.keys(GROUPS)].includes(mode))mode='all';
+const inMode=k=>mode==='all'||k===mode||(!!GROUPS[mode]&&GROUPS[mode].includes(k));
+const wInMode=k=>inMode(k);
 // 공부 글(토익/GRE)과 쉬어가는 글(유머/잡담)을 따로 섞어 두고 번갈아 뽑음
 const FUN=k=>k==='h'||k==='c'||k==='u';
 // 글 길이 비율 — 짧은 글(60자 이하) : 중간 글(61~100자) : 긴 글(101~140자) = 5 : 3 : 2
@@ -730,13 +741,54 @@ ${P[pi][4]?`<button class="hot" data-act="rep">열띤 토론 중 · 답글 ${r}�
 
 const qbox=qpi=>{const [qa,qt]=P[qpi],[qn,qh,qc,qv]=A[qa];
   return `<div class="qbox" data-open="${qpi}" role="link" tabindex="0" aria-label="인용된 글 보기"><div class="qmeta"><span class="qav" style="background:${qc}">${esc(initial(qn))}</span><span class="nm">${esc(qn)}</span>${qv?CHECK:''}<span class="hd">@${esc(qh)}</span></div><div class="qtxt">${render(qt)}</div></div>`};
+// ---- 답글·인용의 답글/리포스트/마음에 들어요/북마크 ----
+let xacts=store.get('t900.xacts',{});const XSNAP=new Map();
+const xNum=k=>parseInt(khash(k),36)%2147483647;
+const xRt=(xk,lk)=>srnd(xNum(xk))(Math.max(4,Math.floor((lk||0)/5)+2));
+const qxk=(pi,q)=>'q|'+pkey(pi)+'|'+q.a+'|'+khash(q.en);
+const xWords=(xk,pi)=>{const sn=XSNAP.get(xk)||(xacts[xk]&&xacts[xk].s)||{};const ws=[...String(sn.en||'').matchAll(RE)];if(xk[0]==='q'&&P[pi])ws.push(...P[pi][1].matchAll(RE));return ws};
+const xActs=(o,pi)=>{const xk=o.xk,nm=A[o.a][0];
+  if(!xk)return `<button class="lk" data-act="rlk" aria-label="좋아요">${ICON.lk}<span data-n="${o.lk}">${kNum(o.lk)}</span></button>`;
+  if(!XSNAP.has(xk))XSNAP.set(xk,{pk:pkey(pi),a:o.a,en:o.en,ko:o.ko||'',key:o.key,to:o.to,lk:o.lk||0,rt:o.rt0});
+  const st=xacts[xk]||{},rt=o.rt0!=null?o.rt0:xRt(xk,o.lk),ws=xWords(xk,pi),bm=ws.length?ws.every(m=>saved[m[2]]):!!st.bm,rc=o.rc||0;
+  return `<button class="rp" data-act="rrep" data-rk="${o.key||''}" data-ra="${o.a}" aria-label="${esc(nm)} 님에게 답글 달기${rc?`, 답글 ${rc}개`:''}">${ICON.rep}<span>${rc?kNum(rc):''}</span></button>
+<button class="rt${st.rt?' on':''}" data-act="xrt" aria-pressed="${!!st.rt}" aria-label="리포스트">${ICON.rt}<span data-n="${rt+(st.rt?1:0)}">${kNum(rt+(st.rt?1:0))}</span></button>
+<button class="lk${st.lk?' on':''}" data-act="xlk" aria-pressed="${!!st.lk}" aria-label="좋아요">${ICON.lk}<span data-n="${(o.lk||0)+(st.lk?1:0)}">${kNum((o.lk||0)+(st.lk?1:0))}</span></button>
+<button class="bm${bm?' on':''}" data-act="xbm" aria-pressed="${bm}" aria-label="이 글의 단어 저장">${ICON.bm}</button>`};
+const xToggle=(xk,kind,b,pi)=>{const on=!b.classList.contains('on'),st=xacts[xk]||(xacts[xk]={});
+  if(kind==='bm'){const ws=xWords(xk,pi);if(ws.length){ws.forEach(m=>{if(on){if(!saved[m[2]])saved[m[2]]={f:m[1],p:pi,t:Date.now()}}else delete saved[m[2]]});persist()}
+    toast(ws.length?(on?`단어 ${new Set(ws.map(m=>m[2])).size}개를 단어장에 저장했어요`:'단어장에서 뺐어요'):(on?'북마크에 추가했어요':'북마크를 해제했어요'))}
+  if(on)st[kind]=Date.now();else delete st[kind];st.s=XSNAP.get(xk)||st.s;
+  if(!st.lk&&!st.rt&&!st.bm)delete xacts[xk];store.set('t900.xacts',xacts);
+  document.querySelectorAll('.post[data-x]').forEach(po=>{if(po.dataset.x!==xk)return;const x=po.querySelector(`[data-act="x${kind}"]`);if(!x)return;
+    x.classList.toggle('on',on);x.setAttribute('aria-pressed',on);const sp=x.querySelector('span[data-n]');if(sp){const n=+sp.dataset.n+(on?1:-1);sp.dataset.n=n;sp.textContent=kNum(n)}});
+  const what=xk[0]==='q'?'인용':'답글';
+  if(kind==='rt')toast(on?`${what}을 리포스트했어요 · 내 프로필에서 볼 수 있어요`:'리포스트를 취소했어요');
+  if(view==='profile'&&prof&&prof.isMe&&!on&&((kind==='rt'&&prof.tab==='rts')||(kind==='lk'&&prof.tab==='likes'))){const art=b.closest('.post');art&&art.remove()}};
+// 내 프로필에 보여 줄 답글·인용 카드
+const xCnt=k=>Object.values(xacts).filter(x=>x[k]&&x.s).length;
+const myRepCnt=()=>myReplies.filter(r=>{const pi=PK2PI[r.pk];return pi!==undefined&&P[pi]&&!P[pi][7]}).length;
+// 내 프로필 답글 탭: 내가 단 답글 + 무엇에 답했는지
+const myReplyCard=ts=>{const r=myReplies.find(x=>x.ts===ts);if(!r)return '';const pi=PK2PI[r.pk];if(pi===undefined||!P[pi]||P[pi][7])return '';
+  const now=Date.now(),key='m'+ts,rc=botsOf(r).filter(b=>b.at<=now&&okR(b)).length+myReplies.filter(x=>x.par===key||(x.par||'').startsWith('b'+ts+'-')).length;
+  const to=r.to!=null?r.to:P[pi][0],ctx=snip(r.ctx||convTextOf(pi,r.par||''),90);
+  const o={a:MY_ACC,en:autoMark(r.t),ko:r.ko||'',lk:mrLikes(r),m:Math.max(0,Math.floor((now-ts)/60000)),xk:'r|'+r.pk+'|'+key,key,to,rc,mine:1};
+  const inner=`<div class="rto">답글 대상 <span data-u="${to}">${to===MY_ACC?'나':'@'+esc(A[to][1])}</span> · <button class="xorig" data-open="${pi}">원글 보기</button></div>${ctx?`<div class="rctx">${esc(ctx)}</div>`:''}`;
+  return lite(o,pi,inner,'xp myrep')};
+const xCard=(xk,isRt,mins)=>{const st=xacts[xk];if(!st||!st.s)return '';const sn=st.s,pi=keyPi(sn.pk);if(pi===undefined||!P[pi]||P[pi][7]||bAcc(sn.a))return '';
+  XSNAP.set(xk,sn);const o={a:sn.a,en:sn.en,ko:sn.ko,lk:sn.lk||0,rt0:sn.rt,m:mins,xk,key:sn.key,to:sn.to};
+  const inner=xk[0]==='q'?'':`<div class="rto">답글 대상 <span data-u="${sn.to!=null?sn.to:P[pi][0]}">@${esc(A[sn.to!=null?sn.to:P[pi][0]][1])}</span> · <button class="xorig" data-open="${pi}">원글 보기</button></div>`;
+  let h=lite(o,pi,inner,'xp'+(xk[0]==='q'?' qtm':''));
+  if(isRt)h=h.replace('<div class="av"',`<div class="rtlab">${ICON.rt}<span>내가 리포스트함</span></div><div class="av"`).replace('class="post reply ','class="post hasrt reply ');
+  if(xk[0]==='q')h=h.replace('<div class="acts">',qbox(pi)+'<div class="acts">');
+  return h};
 const lite=(o,pi,inner,cls)=>{const [nm,hd,col,ver]=A[o.a];
-  return `<article class="post reply ${cls||''}" data-p="${pi}"${o.key!==undefined?` data-k="${o.key}"`:''}>
+  return `<article class="post reply ${cls||''}" data-p="${pi}"${o.key!==undefined?` data-k="${o.key}"`:''}${o.xk?` data-x="${esc(o.xk)}"`:''}>
 <div class="av" style="background:${col}" data-u="${o.a}" role="button" tabindex="0" aria-label="${esc(nm)} 프로필 보기">${esc(initial(nm))}</div>
 <div class="body"><div class="meta"><span class="who" data-u="${o.a}"><span class="nm">${esc(nm)}</span>${ver?CHECK:''}<span class="hd">@${esc(hd)}</span></span><span>·</span><time>${ago(o.m)}</time>${MORE}</div>
 ${inner}<div class="txt">${render(o.en)}</div>
 ${o.ko?`<button class="tr" data-act="tr">번역 보기</button><div class="ko" hidden><small>한국어 번역</small>${esc(o.ko)}</div>`:''}
-<div class="acts">${o.key!==undefined?`<button class="rp" data-act="rrep" data-rk="${o.key}" data-ra="${o.a}" aria-label="${esc(nm)} 님에게 답글 달기">${ICON.rep}<span>답글</span></button>`:''}<button class="lk" data-act="rlk" aria-label="좋아요">${ICON.lk}<span data-n="${o.lk}">${kNum(o.lk)}</span></button>${o.mine?`<button class="rdel" data-act="rdel" data-rk="${o.key}" aria-label="내 답글 삭제">삭제</button>`:''}</div></div></article>`};
+<div class="acts">${xActs(o,pi)}${o.mine?`<button class="rdel" data-act="rdel" data-rk="${o.key}" aria-label="내 답글 삭제">삭제</button>`:''}</div></div></article>`};
 // 피드에 섞이는 인용 글
 const CQ=[];P.forEach((p,i)=>{if(p[5])p[5].forEach(([a,en,ko])=>CQ.push({pi:i,a,en,ko}))});
 const quoteCard=(mins,fresh)=>{
@@ -745,18 +797,14 @@ const quoteCard=(mins,fresh)=>{
   if(cq.length&&rnd(100)<50){const q=cq[rnd(cq.length)];qpi=q.pi;a=q.a;en=q.en;ko=q.ko}
   else{qpi=draw();const qa=P[qpi][0],ms0=[...P[qpi][1].matchAll(RE)],pool=quotePool(qpi),tpl=pool[rnd(pool.length)],m=ms0.length?ms0[rnd(ms0.length)]:null;a=pickAuthor(rnd,qa);[en,ko]=fillT(tpl,m&&m[2],m&&m[1]);if(qpi===undefined||bAcc(a)||mHit(en,ko))return qpi===undefined?'':card(qpi,mins,fresh)}
   const ms=[...P[qpi][1].matchAll(RE)],[nm,hd,col,ver]=A[a],lsv=ms.length&&ms.every(x=>saved[x[2]]),rt=rnd(80),lc=rnd(900);
-  return `<article class="post qt${fresh?' fresh':''}" data-p="${qpi}">
+  const xo={a,en,ko,lk:lc,rt0:rt,xk:qxk(qpi,{a,en}),rc:rnd(12)};
+  return `<article class="post qt${fresh?' fresh':''}" data-p="${qpi}" data-x="${esc(xo.xk)}">
 <div class="av" style="background:${col}" data-u="${a}" role="button" tabindex="0" aria-label="${esc(nm)} 프로필 보기">${esc(initial(nm))}</div>
 <div class="body"><div class="meta"><span class="who" data-u="${a}"><span class="nm">${esc(nm)}</span>${ver?CHECK:''}<span class="hd">@${esc(hd)}</span></span><span>·</span><time>${ago(mins)}</time>${MORE}</div>
 <div class="txt">${render(en)}</div>
 <button class="tr" data-act="tr">번역 보기</button><div class="ko" hidden><small>한국어 번역</small>${esc(ko)}</div>
 ${qbox(qpi)}
-<div class="acts">
-<button data-act="rep" aria-label="원글의 답글 보기">${ICON.rep}<span>${kNum(rnd(12))}</span></button>
-<button class="rt" data-act="rt" aria-label="리포스트, 길게 누르면 원글의 인용 보기" title="길게 누르면 인용 보기">${ICON.rt}<span data-n="${rt}">${kNum(rt)}</span></button>
-<button class="lk" data-act="rlk" aria-label="좋아요">${ICON.lk}<span data-n="${lc}">${kNum(lc)}</span></button>
-<button class="bm${lsv?' on':''}" data-act="bm" aria-label="원글의 단어 모두 저장">${ICON.bm}</button>
-</div></div></article>`;
+<div class="acts">${xActs(xo,qpi)}</div></div></article>`;
 };
 
 // ---- 퀴즈(투표형) ----
@@ -764,7 +812,7 @@ const QZ={};
 const quiz=(mins,fresh)=>{
   if(bAcc(QUIZ_ACC))return certQuiz(mins,fresh);
   const words=Object.keys(D).filter(l=>wInMode(KIND(l))&&LP[l]!==undefined&&!mHit(l));
-  if(words.length<8&&TSUBS.has(mode))words.push(...Object.keys(D).filter(l=>TSUBS.has(KIND(l))&&!wInMode(KIND(l))&&LP[l]!==undefined));
+  if(words.length<8&&GROUPS[mode]&&GROUPS[mode].some(k=>TSUBS.has(k)))words.push(...Object.keys(D).filter(l=>TSUBS.has(KIND(l))&&!wInMode(KIND(l))&&LP[l]!==undefined));
   if(words.length<4)return certQuiz(mins,fresh);
   let q,type=rnd(3);
   const l=words[rnd(words.length)];
@@ -796,15 +844,16 @@ const quiz=(mins,fresh)=>{
 <div class="pinfo">투표 ${(300+rnd(4000)).toLocaleString()}회 · 남은 시간 ${1+rnd(23)}시간</div>
 </div></article>`;
 };
-const CQZ=window.CERT_QUIZ||[],CERT_ACC=A.findIndex(a=>a[1]==='exam_bank_kr'),RADIO_ACC=A.findIndex(a=>a[1]==='hl_radio_club');
+const CQZ=[...(window.CERT_QUIZ||[]),...(window.GOV_QUIZ||[])],CERT_ACC=A.findIndex(a=>a[1]==='exam_bank_kr'),RADIO_ACC=A.findIndex(a=>a[1]==='hl_radio_club'),GOV_ACC=A.findIndex(a=>a[1]==='gov_exam_bank');
+const cqAcc=c=>c.k==='r'?RADIO_ACC:c.k==='gov'?GOV_ACC:CERT_ACC;
 const certQuiz=(mins,fresh,only)=>{
-  let pool=CQZ.filter(q=>only==='r'?q.k==='r':only==='e'?!q.k:mode==='r'?q.k==='r':(mode==='e'||mode==='d')?!q.k:true);
+  let pool=CQZ.filter(q=>only==='r'?q.k==='r':only==='e'?!q.k:only==='gov'?q.k==='gov':mode==='gov'?q.k==='gov':mode==='it'?q.k!=='gov':true);
   if(!pool.length)pool=CQZ;
-  pool=pool.filter(c=>!bAcc(c.k==='r'?RADIO_ACC:CERT_ACC)&&!mHit(c.q,c.ko));
+  pool=pool.filter(c=>!bAcc(cqAcc(c))&&!mHit(c.q,c.ko));
   if(!pool.length){const pi=draw();return pi===undefined?'':card(pi,mins,fresh)}
   const c=pool[rnd(pool.length)],opts=shuffle(c.o.slice()),ms=[...(c.q+' '+c.e).matchAll(RE)],l0=ms.length?ms[0][2]:null;
   const id='q'+(uid++);QZ[id]={cert:1,opts,ans:c.o[0],e:c.e,ek:c.ek};
-  const ai=c.k==='r'?RADIO_ACC:CERT_ACC,[nm,hd,col,ver]=A[ai];
+  const ai=cqAcc(c),[nm,hd,col,ver]=A[ai];
   return `<article class="post quiz cq${fresh?' fresh':''}" id="${id}" data-p="${l0&&LP[l0]!==undefined?LP[l0]:-1}" data-ctx="${esc(c.q)}">
 <div class="av" style="background:${col}" data-u="${ai}" role="button" tabindex="0" aria-label="${esc(nm)} 프로필 보기">${esc(initial(nm))}</div>
 <div class="body">
@@ -861,7 +910,7 @@ const picQuiz=(mins,fresh)=>{
 <div class="pinfo">투표 ${(300+rnd(4000)).toLocaleString()}회 · 남은 시간 ${1+rnd(23)}시간</div>
 </div></article>`;
 };
-const next=(mins,fresh)=>{since++;if(since>=7||(since>=4&&!rnd(3))){since=0;if(mode==='e'||mode==='r'||((mode==='all'||mode==='d')&&rnd(100)<35))return certQuiz(mins,fresh);if(!bAcc(QUIZ_ACC)&&!rnd(4)){const pq=picQuiz(mins,fresh);if(pq)return pq}return quiz(mins,fresh)}if(!rnd(9)){const pp=drawPic();if(pp!==undefined)return card(pp,mins,fresh)}if(!rnd(11))return quoteCard(mins,fresh);const pi=draw();return pi===undefined?'':card(pi,mins,fresh)};
+const next=(mins,fresh)=>{since++;if(since>=7||(since>=4&&!rnd(3))){since=0;if(((mode==='it'||mode==='gov')&&rnd(100)<70)||(mode==='all'&&rnd(100)<35))return certQuiz(mins,fresh);if(!bAcc(QUIZ_ACC)&&!rnd(4)){const pq=picQuiz(mins,fresh);if(pq)return pq}return quiz(mins,fresh)}if(!rnd(9)){const pp=drawPic();if(pp!==undefined)return card(pp,mins,fresh)}if(!rnd(11))return quoteCard(mins,fresh);const pi=draw();return pi===undefined?'':card(pi,mins,fresh)};
 const append=n=>{let h='';for(let i=0;i<n;i++){oldest+=1+rnd(oldest<60?8:oldest<600?45:240);h+=next(oldest)}feed.insertAdjacentHTML('beforeend',h)};
 const prepend=n=>{
   let h='';for(let i=0;i<n;i++)h+=next(i,true);
@@ -924,15 +973,19 @@ const onPost=e=>{
   const rr=e.target.closest('[data-rr]');if(rr)return openReply(+rr.dataset.rr,'',+rr.dataset.ra);
   const b=e.target.closest('[data-act]');
   if(!b){const tx=e.target.closest('.txt'),po=e.target.closest('.post');
+    if(tx&&po&&po.classList.contains('xp')){const pi=+po.dataset.p,k=po.dataset.k;openPost(pi);if(k)setTimeout(()=>refreshPost(pi,k),80);return}
     if(tx&&po&&!po.classList.contains('quiz')&&!po.classList.contains('reply')&&!(view==='post'&&+po.dataset.p===curPost))openPost(+po.dataset.p);return}
   const post=b.closest('.post'),pi=+post.dataset.p,act=b.dataset.act;
   if(act==='pic'){openPic(b);return}
   if(act==='rep'){if(view==='post'&&pi===curPost)openReply(pi,'',P[pi][0]);else openPost(pi);return}
-  if(act==='rrep'){openReply(pi,b.dataset.rk,+b.dataset.ra);return}
+  if(act==='rrep'){const xk=post.dataset.x;if(xk&&xk[0]==='q'){const sn=XSNAP.get(xk)||(xacts[xk]&&xacts[xk].s);closeQuotes();openReply(pi,'',+b.dataset.ra,sn&&sn.en);return}
+    if(post.classList.contains('xp')&&view!=='post'){openPost(pi);setTimeout(()=>openReply(pi,b.dataset.rk,+b.dataset.ra),120);return}
+    openReply(pi,b.dataset.rk,+b.dataset.ra);return}
+  if(act==='xlk'||act==='xrt'||act==='xbm'){xToggle(post.dataset.x,act.slice(1),b,pi);return}
   if(act==='rdel'){
     if(!b.classList.contains('sure')){b.classList.add('sure');b.textContent='한 번 더 누르면 삭제';setTimeout(()=>{if(b.isConnected){b.classList.remove('sure');b.textContent='삭제'}},3000);return}
     const gone=new Set([b.dataset.rk]);let ch=true;while(ch){ch=false;for(const r of myReplies){const k='m'+r.ts,p=r.par||'',pp=p[0]==='b'?'m'+p.slice(1).split('-')[0]:p;if(!gone.has(k)&&gone.has(pp)){gone.add(k);ch=true}}}
-    myReplies=myReplies.filter(r=>!gone.has('m'+r.ts));store.set('t900.myreplies',myReplies);refreshPost(pi);nBadge();toast('답글을 삭제했어요');return}
+    myReplies=myReplies.filter(r=>!gone.has('m'+r.ts));store.set('t900.myreplies',myReplies);if(view==='profile'){const art=b.closest('.post');art&&art.remove()}else refreshPost(pi);nBadge();toast('답글을 삭제했어요');return}
   if(act==='rt'&&lpFired){lpFired=false;return}
   if(act==='more'){const av=post.querySelector('.av'),tx=post.querySelector('.body > .txt');openMenu(+av.dataset.u,tx?[...tx.querySelectorAll('.w')].map(w=>w.dataset.l):[]);return}
   if(act==='del'){
@@ -952,7 +1005,7 @@ const onPost=e=>{
       document.querySelectorAll(`.post[data-p="${pi}"]:not(.qt):not(.reply) [data-act="${act}"]`).forEach(x=>{if(x===b)return;const sp=x.querySelector('span');x.classList.toggle('on',on);x.setAttribute('aria-pressed',on);const nn=+sp.dataset.n+(on?1:-1);sp.dataset.n=nn;sp.textContent=kNum(nn)});
       if(act==='rt')toast(on?(store.get('t900.rthint',0)?'리포스트했어요 · 내 프로필에서 볼 수 있어요':'리포스트했어요 · 내 프로필에 올라가요. 길게 누르면 인용 글을 볼 수 있어요'):'리포스트를 취소했어요');
       if(act==='rt'&&on)store.set('t900.rthint',1);
-      if(view==='profile'&&prof&&prof.isMe&&((act==='rt'&&!on&&prof.tab==='posts')||(act==='lk'&&!on&&prof.tab==='likes'))){const art=b.closest('.post');art&&art.remove()}
+      if(view==='profile'&&prof&&prof.isMe&&((act==='rt'&&!on&&prof.tab==='rts')||(act==='lk'&&!on&&prof.tab==='likes'))){const art=b.closest('.post');art&&art.remove()}
     }
   }
   else if(act==='bm'){
@@ -974,7 +1027,7 @@ addEventListener('contextmenu',e=>{if(e.target.closest('[data-act=rt]'))e.preven
 const openQuotes=pi=>{
   const qs=quotesOf(pi),[oa,ot]=P[pi];
   $('qcount').textContent=`@${A[oa][1]} 님의 글을 인용한 게시물 ${qs.length}개`;
-  $('qlist').innerHTML=`<div class="qorig">${qbox(pi)}</div>`+qs.map(q=>lite(q,pi,'','qtm')).join('');
+  $('qlist').innerHTML=`<div class="qorig">${qbox(pi)}</div>`+qs.map(q=>lite(Object.assign({},q,{xk:qxk(pi,q),rc:srnd(xNum(qxk(pi,q)))(9)}),pi,'','qtm')).join('');
   $('qlist').scrollTop=0;$('qdim').classList.add('on');$('qsheet').classList.add('on');setTimeout(()=>$('qclose').focus({preventScroll:true}),50);
 };
 const closeQuotes=()=>{$('qdim').classList.remove('on');$('qsheet').classList.remove('on')};
@@ -1023,7 +1076,7 @@ let tt;const toast=m=>{const t=$('toast');t.textContent=m;t.classList.add('on');
 const renderBook=()=>{
   const ks=Object.keys(saved).filter(l=>D[l]&&wInMode(KIND(l))).sort((a,b)=>saved[b].t-saved[a].t);
   const total=Object.keys(D).filter(l=>wInMode(KIND(l))).length;
-  const lab={all:'전체',t:'토익',f:'토플',g:'GRE',p:'편입',d:'IT',e:'자격증 (IT 용어)',r:'무선',n:'줄임말·신조어',psy:'심리학',dark:'다크 심리학',crim:'수사 심리',pers:'설득',econ:'경제',law:'법학',intl:'국제법',sci:'과학',med:'의학',mus:'음악',art:'예술',hist:'역사'}[mode];
+  const lab={all:'전체',t:'토익',f:'토플',g:'GRE',p:'편입',d:'IT',e:'자격증 (IT 용어)',r:'무선',n:'줄임말·신조어',psy:'심리학',dark:'다크 심리학',crim:'수사 심리',pers:'설득',econ:'경제',law:'법학',intl:'국제법',sci:'과학',med:'의학',mus:'음악',art:'예술',hist:'역사',it:'IT (IT·자격증·무선)',soc:'사회학 (심리학·다크 심리학·수사 심리·설득)',law:'법학 (경제·법학·국제법)',sci:'과학 (과학·의학)',hum:'인문학 (줄임말·음악·예술·역사)',gov:'공무원 (9급·7급 전산직)'}[mode];
   $('book').innerHTML=`<div class="bhead"><h2>내 단어장</h2><p>${lab} · 저장 ${ks.length}개 · 전체 어휘 ${total}개</p></div>`+
    (ks.length?ks.map(l=>{const [ps,mn]=D[l]||['',''];const s=saved[l];const ex=P[s.p]?plain(P[s.p][1]):'';
     return `<div class="bitem" data-p="${s.p}"><div><button class="wd" data-say="${esc(l)}">${esc(l)}</button><span class="ps">${esc(ps)}</span><span class="tag ${KIND(l)}">${TAGN[KIND(l)]}</span><div class="mn">${esc(mn)}</div><div class="ex">${esc(ex)}</div></div><button class="x" data-del="${esc(l)}" aria-label="${esc(l)} 삭제">✕</button></div>`}).join('')
@@ -1073,10 +1126,10 @@ const renderProfile=ai=>{
   const followers=200+h%48000,following=20+(h>>>8)%900;
   const isMe=ai===MY_ACC,ownL=own.filter(i=>!P[i][7]);
   const blk=!isMe&&blocked.has(hd);
-  const tab=isMe&&prof&&prof.isMe?prof.tab:'posts';
+  const tab=isMe?myTab:'posts';
   prof={ai,own:isMe?myList(tab):shuf(ownL.filter(i=>!mHit(P[i][1],P[i][2]))),ks,isQ,isMe,blk,sim:[],div:false,mins:0,tab};
   const ini=isQ?'Q':nm.replace(/[^A-Za-z가-힣]/g,'').slice(0,1).toUpperCase();
-  $('prof').innerHTML=`<div class="pbar"><button id="pback" aria-label="뒤로 가기"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M15 5l-7 7 7 7"/></svg></button><div><b>${esc(nm)}</b><small>${isQ?'퀴즈 무제한':isMe?`게시물 ${ownL.length}개 · 리포스트 ${rtAt.size}개 · 마음에 들어요 ${likeAt.size}개`:`게시물 ${ownL.length}개`}</small></div></div>
+  $('prof').innerHTML=`<div class="pbar"><button id="pback" aria-label="뒤로 가기"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M15 5l-7 7 7 7"/></svg></button><div><b>${esc(nm)}</b><small>${isQ?'퀴즈 무제한':isMe?`게시물 ${ownL.length} · 답글 ${myRepCnt()} · 리포스트 ${rtAt.size+xCnt('rt')} · 마음에 들어요 ${likeAt.size+xCnt('lk')}`:`게시물 ${ownL.length}개`}</small></div></div>
 <div class="ban" style="background:linear-gradient(135deg,${col},color-mix(in srgb,${col} 45%,#00AEDD))"></div>
 <div class="phead">
 <div class="prow"><div class="pav" style="background:${col}${isQ?';color:#06222b':''}">${esc(ini)}</div><div class="pbtns">${isMe?'<button class="pmore" id="pset" aria-label="설정">⚙️</button><button class="fbtn on" id="ename">이름 바꾸기</button>':blk?'<button class="fbtn" id="unblk">차단 해제</button>':`<button class="pmore" id="pmenu" aria-label="더 보기: 차단">⋯</button><button class="fbtn${fol?' on':''}" id="fbtn">${fol?'팔로잉':'팔로우'}</button>`}</div></div>
@@ -1085,13 +1138,13 @@ ${isMe?`<form id="nameform" hidden><input id="nameinp" maxlength="20" value="${e
 <p class="pbio">${esc(bio)}</p>
 <div class="pmeta"><span>가입일 ${yy}년 ${mm}월</span><span><b>${kNum(following)}</b> 팔로잉</span><span><b id="fcnt">${kNum(followers+(fol?1:0))}</b> 팔로워</span></div>
 </div>
-${isMe?`<div class="ptab" role="tablist"><button role="tab" data-tab="posts" aria-selected="${tab==='posts'}">게시물 · 리포스트</button><button role="tab" data-tab="likes" aria-selected="${tab==='likes'}">마음에 들어요 ${likeAt.size}</button></div>`:'<div class="ptab"><span>게시물</span></div>'}<div id="plist"></div>`;
+${isMe?`<div class="ptab" role="tablist">${[['posts','게시물'],['replies','답글'],['rts','리포스트'],['likes','마음에 들어요']].map(([k,l])=>`<button role="tab" data-tab="${k}" aria-selected="${tab===k}">${l}</button>`).join('')}</div>`:'<div class="ptab"><span>게시물</span></div>'}<div id="plist"></div>`;
   $('pback').onclick=goBack;
   if(isMe){
     $('ename').onclick=()=>{$('nameform').hidden=!$('nameform').hidden;if(!$('nameform').hidden)$('nameinp').focus()};
     $('nameform').onsubmit=e=>{e.preventDefault();const v=$('nameinp').value.trim().slice(0,20);if(!v)return;myName=v;A[MY_ACC][0]=v;store.set('t900.myname',v);$('meav').textContent=initial(v)||'나';renderProfile(MY_ACC);toast('이름을 바꿨어요')};
     $('pset').onclick=openSettings;
-    document.querySelectorAll('.ptab [data-tab]').forEach(t=>t.onclick=()=>{if(prof.tab===t.dataset.tab)return;prof.tab=t.dataset.tab;prof.own=myList(prof.tab);prof.div=false;prof.mins=0;document.querySelectorAll('.ptab [data-tab]').forEach(x=>x.setAttribute('aria-selected',x===t));$('plist').innerHTML='';pAppend(10)});
+    document.querySelectorAll('.ptab [data-tab]').forEach(t=>t.onclick=()=>{if(prof.tab===t.dataset.tab)return;prof.tab=myTab=t.dataset.tab;prof.own=myList(prof.tab);prof.div=false;prof.mins=0;document.querySelectorAll('.ptab [data-tab]').forEach(x=>x.setAttribute('aria-selected',x===t));$('plist').innerHTML='';pAppend(10)});
   }else if(blk){$('unblk').onclick=()=>setBlock(ai,false)}
   else{$('pmenu').onclick=()=>openMenu(ai,[]);$('fbtn').onclick=()=>{const on=!follows.has(hd);on?follows.add(hd):follows.delete(hd);store.set('t900.follows',[...follows]);
     $('fbtn').classList.toggle('on',on);$('fbtn').textContent=on?'팔로잉':'팔로우';$('fcnt').textContent=kNum(followers+(on?1:0));
@@ -1101,12 +1154,15 @@ ${isMe?`<div class="ptab" role="tablist"><button role="tab" data-tab="posts" ari
 };
 const ownL0=()=>P.some(p=>p[0]===MY_ACC&&!p[7]);
 // 내 프로필 목록: 오래된 순으로 쌓아 두고 pop으로 최신부터 꺼냄. 항목 = [글 번호, 리포스트 여부]
+let myTab='posts';
 const myList=tab=>{
   const ok=pi=>P[pi]&&!P[pi][7]&&(P[pi][0]===MY_ACC||!hidP(pi));
-  if(tab==='likes')return [...likeAt].filter(([pi])=>ok(pi)).sort((a,b)=>a[1]-b[1]).map(([pi])=>[pi,false]);
-  const mine=P.map((_,i)=>i).filter(i=>P[i][0]===MY_ACC&&!P[i][7]).map(i=>[i,false,P[i][6]]);
-  const rts=[...rtAt].filter(([pi])=>ok(pi)).map(([pi,t])=>[pi,true,t]);
-  return [...mine,...rts].sort((a,b)=>a[2]-b[2]).map(([pi,r])=>[pi,r]);
+  const xs=k=>Object.entries(xacts).filter(([,st])=>st[k]&&st.s).map(([xk,st])=>[xk,k==='rt',st[k]]);
+  if(tab==='likes')return [...[...likeAt].filter(([pi])=>ok(pi)).map(([pi,t])=>[pi,false,t]),...xs('lk')].sort((a,b)=>a[2]-b[2]).map(([pi])=>[pi,false]);
+  const srt=a=>a.sort((x,y)=>x[2]-y[2]).map(([pi,r])=>[pi,r]);
+  if(tab==='replies')return srt(myReplies.filter(r=>{const pi=PK2PI[r.pk];return pi!==undefined&&P[pi]&&!P[pi][7]}).map(r=>['me:'+r.ts,false,r.ts]));
+  if(tab==='rts')return srt([...[...rtAt].filter(([pi])=>ok(pi)).map(([pi,t])=>[pi,true,t]),...xs('rt')]);
+  return srt(P.map((_,i)=>i).filter(i=>P[i][0]===MY_ACC&&!P[i][7]).map(i=>[i,false,P[i][6]]));
 };
 const simNext=()=>{if(!prof.sim.length)prof.sim=shuf(P.map((_,i)=>i).filter(i=>P[i][0]!==prof.ai&&prof.ks.has(P[i][3])&&!P[i][7]&&!hidP(i)));return prof.sim.pop()};
 const pAppend=n=>{
@@ -1115,11 +1171,11 @@ const pAppend=n=>{
   for(let i=0;i<n;i++){
     prof.mins+=1+rnd(prof.mins<120?30:600);
     if(prof.isQ){h+=quiz(prof.mins);continue}
-    if((prof.ai===CERT_ACC||prof.ai===RADIO_ACC)&&i%2===0){h+=certQuiz(prof.mins,false,prof.ai===RADIO_ACC?'r':'e');continue}
-    if(prof.own.length){const x=prof.own.pop();if(prof.isMe){const [pi,r]=x;h+=card(pi,r||prof.tab==='likes'?prof.mins:0,false,r)}else h+=card(x,prof.mins);continue}
-    if(prof.isMe){if(!prof.div){prof.div=true;const had=prof.tab==='likes'?likeAt.size:(ownL0()||rtAt.size);
-      h+=prof.tab==='likes'?`<div class="empty"><b>${had?'여기까지예요':'아직 마음에 든 글이 없어요'}</b>글 아래 ♡ 버튼을 누르면 여기에 모여요.</div>`
-        :`<div class="empty"><b>${had?'여기까지예요':'아직 쓴 글이나 리포스트가 없어요'}</b>오른쪽 아래 ✏️ 버튼으로 영어 문장을 써 보세요.<br>글 아래 🔁 버튼으로 리포스트하면 여기에 함께 보여요.</div>`}break}
+    if((prof.ai===CERT_ACC||prof.ai===RADIO_ACC||prof.ai===GOV_ACC)&&i%2===0){h+=certQuiz(prof.mins,false,prof.ai===RADIO_ACC?'r':prof.ai===GOV_ACC?'gov':'e');continue}
+    if(prof.own.length){const x=prof.own.pop();if(prof.isMe&&typeof x[0]==='string'){h+=x[0].startsWith('me:')?myReplyCard(+x[0].slice(3)):xCard(x[0],x[1],prof.mins);continue}if(prof.isMe){const [pi,r]=x;h+=card(pi,r||prof.tab==='likes'?prof.mins:0,false,r)}else h+=card(x,prof.mins);continue}
+    if(prof.isMe){if(!prof.div){prof.div=true;const T=prof.tab,had=T==='likes'?(likeAt.size||xCnt('lk')):T==='rts'?(rtAt.size||xCnt('rt')):T==='replies'?myRepCnt():ownL0();
+      const E={posts:['아직 쓴 글이 없어요','오른쪽 아래 ✏️ 버튼으로 영어 문장을 써 보세요.'],replies:['아직 단 답글이 없어요','글이나 답글 아래 💬 버튼으로 영어 답글을 달아 보세요.<br>상대가 이어서 답하기도 해요.'],rts:['아직 리포스트한 글이 없어요','글·답글·인용 아래 🔁 버튼을 누르면 여기에 모여요.'],likes:['아직 마음에 든 글이 없어요','글·답글·인용 아래 ♡ 버튼을 누르면 여기에 모여요.']}[T]||['',''];
+      h+=`<div class="empty"><b>${had?'여기까지예요':E[0]}</b>${E[1]}</div>`}break}
     if(!prof.div){prof.div=true;h+=`<div class="pdiv">비슷한 글 더 보기<small>@${esc(A[prof.ai][1])} 님과 비슷한 분야의 글이에요</small></div>`}
     const pi=simNext();if(pi!==undefined)h+=card(pi,prof.mins);
   }
@@ -1134,7 +1190,7 @@ const renderPost=(pi,keep)=>{
   for(const n of conv)(kids[n.par||'']=kids[n.par||'']||[]).push(n);
   for(const k in kids)kids[k].sort((x,y)=>x.t-y.t);
   let total=0;
-  const node=(o,key,to,depth)=>{total++;const op=o.op||(!o.mine&&o.a===oa),oo=Object.assign({},o,{key,m:o.t?Math.max(0,Math.floor((now-o.t)/60000)):o.m});
+  const node=(o,key,to,depth)=>{total++;const op=o.op||(!o.mine&&o.a===oa),oo=Object.assign({},o,{key,to,xk:'r|'+pkey(pi)+'|'+key,rc:(kids[key]||[]).length,m:o.t?Math.max(0,Math.floor((now-o.t)/60000)):o.m});
     const rto=`<div class="rto">${op?'<span class="opb">작성자</span> ':''}답글 대상 <span data-u="${to}">${to===MY_ACC?'나':'@'+esc(A[to][1])}</span></div>`;
     let h=lite(oo,pi,rto,(depth?'nest d'+Math.min(depth,3):'')+(o.mine?' mine':''));
     for(const c of (kids[key]||[]))h+=node(c,c.key,c.to,depth+1);return h};
@@ -1234,7 +1290,8 @@ ${[['reply','답글'],['like','마음에 들어요 · 리포스트'],['follow','
 <div class="stog"><span id="gsl">스타일 검사</span><button class="tgl" id="gstyle" role="switch" aria-checked="${gStyleOn}" aria-labelledby="gsl"></button></div>
 <h3 style="font-size:15px;margin-top:14px">내 사전</h3><p class="snote">여기 있는 단어는 철자 오류로 표시하지 않아요. 글쓰기 문법 검사의 '내 사전에 추가'로 넣을 수 있어요.</p>
 <form id="dform"><input id="dinp" maxlength="30" placeholder="추가할 단어 (예: Jiwoo, tteokbokki)" aria-label="내 사전에 추가할 단어" autocomplete="off" spellcheck="false"><button class="fbtn">추가</button></form>
-<div id="dwords" class="mw2">${gDict.length?gDict.map(w=>`<span>${esc(w)}<button data-und="${esc(w)}" aria-label="${esc(w)} 내 사전에서 빼기">✕</button></span>`).join(''):'<div class="sempty">내 사전에 단어가 없어요.</div>'}</div></section>`;
+<div id="dwords" class="mw2">${gDict.length?gDict.map(w=>`<span>${esc(w)}<button data-und="${esc(w)}" aria-label="${esc(w)} 내 사전에서 빼기">✕</button></span>`).join(''):'<div class="sempty">내 사전에 단어가 없어요.</div>'}</div></section>
+<p class="snote" style="text-align:center;margin:18px 0 8px">Cwitude ${APP_VER}</p>`;
   $('nset-on').onclick=()=>{nset.on=!nset.on;saveNset();nBadge();renderSettings();toast(nset.on?'알림을 켰어요':'알림을 껐어요 · 배지와 배너도 표시하지 않아요')};
   $('nset-push').onclick=async()=>{const want=!nset.push;const ok=await setPush(want);if(ok){renderSettings();toast(want?'휴대폰 알림창으로도 알려 드릴게요':'휴대폰 알림창 알림을 껐어요')}};
   document.querySelectorAll('[data-nk]').forEach(b=>b.onclick=()=>{const k=b.dataset.nk;nset[k]=!nset[k];saveNset();nBadge();renderSettings()});
@@ -1346,6 +1403,7 @@ const EMO=['😂','🥲','😭','😎','🤯','🔥','💀','✨','📚','☕','
 $('cemo').innerHTML=EMO.map(e=>`<button type="button" data-e="${e}" aria-label="${e} 넣기">${e}</button>`).join('');
 // ---- 문법 검사 ----
 const GT={gram:['문법','gk-g'],spell:['철자','gk-s'],word:['표현','gk-w'],style:['스타일','gk-y'],hint:['참고','gk-h']};
+const APP_VER='v38';
 let gTimer=0,GLIST=[],GIGN=new Set(),gDict=store.get('t900.gdict',[]),gStyleOn=store.get('t900.gstyle',true),lexState=0;
 const gKey=o=>o.type+'|'+o.bad.trim().toLowerCase();
 const gOpt=()=>({ignore:GIGN,noStyle:!gStyleOn});
@@ -1399,16 +1457,24 @@ const cUpdate=()=>{
   store.set(rctx?'t900.rdraft':'t900.draft',{t:$('ctext').value,ko:$('cko').value});
 };
 let rctx=null;
+// 키보드가 올라오면 글쓰기 창을 키보드 위로 올려요 (화면 크기가 안 줄어드는 기기용)
+const VV=window.visualViewport;
+const fitSheet=()=>{const sh=$('csheet');if(!VV||!sh.classList.contains('on')){sh.style.bottom='';sh.style.maxHeight='';sh.classList.remove('kb');return}
+  const kb=Math.max(0,Math.round(innerHeight-VV.height-VV.offsetTop));sh.style.bottom=kb+'px';sh.style.maxHeight=Math.round(VV.height*.96)+'px';
+  sh.classList.toggle('kb',kb>80||VV.height<innerHeight*.75||VV.height<520);
+  if(document.activeElement===$('ctext'))requestAnimationFrame(()=>$('ctext').scrollIntoView({block:'nearest'}))};
+if(VV){VV.addEventListener('resize',fitSheet);VV.addEventListener('scroll',fitSheet)}
+$('ctext').addEventListener('focus',()=>setTimeout(fitSheet,250));
 const convTextOf=(pi,key)=>{if(!key)return P[pi][1];if(key[0]==='g'){const r=thread0(pi)[+key.slice(1)];return r?r.en:''}
   const n=convNodes(pi).find(x=>x.key===key);return n?n.en:''};
 const setCMode=()=>{const r=!!rctx;$('cpost').textContent=r?'답글':'게시하기';$('csheet').setAttribute('aria-label',r?'답글 쓰기':'게시글 쓰기');
   $('ctext').placeholder=r?'답글을 영어로 써 보세요 ✍️':'무슨 일이 있었나요? 영어로 써 보세요 ✍️';
-  const c=$('cto');if(r){c.hidden=false;c.innerHTML=`${rctx.to===MY_ACC?'<b>내 글</b>에':`<b>@${esc(A[rctx.to][1])}</b> 님에게`} 답글<p>${esc(snip(convTextOf(rctx.pi,rctx.par),110))}</p>`}else{c.hidden=true;c.innerHTML=''}};
-const openReply=(pi,par,to)=>{rctx={pi,par:par||'',to};const d=store.get('t900.rdraft',{t:'',ko:''});$('ctext').value=d.t||'';$('cko').value=d.ko||'';setCMode();$('cav').textContent=initial(myName)||'나';cUpdate();loadLexicon();
+  const c=$('cto');if(r){c.hidden=false;c.innerHTML=`${rctx.to===MY_ACC?'<b>내 글</b>에':`<b>@${esc(A[rctx.to][1])}</b> 님에게`} 답글<p>${esc(snip(rctx.ctx||convTextOf(rctx.pi,rctx.par),110))}</p>`}else{c.hidden=true;c.innerHTML=''}};
+const openReply=(pi,par,to,ctx)=>{rctx={pi,par:par||'',to,ctx};const d=store.get('t900.rdraft',{t:'',ko:''});$('ctext').value=d.t||'';$('cko').value=d.ko||'';setCMode();$('cav').textContent=initial(myName)||'나';cUpdate();loadLexicon();
   $('cdim').classList.add('on');$('csheet').classList.add('on');setTimeout(()=>$('ctext').focus(),60)};
 const openCompose=()=>{rctx=null;setCMode();const d=store.get('t900.draft',{t:'',ko:''});$('ctext').value=d.t||'';$('cko').value=d.ko||'';$('cav').textContent=initial(myName)||'나';cUpdate();loadLexicon();
   $('cdim').classList.add('on');$('csheet').classList.add('on');setTimeout(()=>$('ctext').focus(),60)};
-const closeCompose=()=>{$('cdim').classList.remove('on');$('csheet').classList.remove('on')};
+const closeCompose=()=>{$('cdim').classList.remove('on');$('csheet').classList.remove('on');fitSheet()};
 $('fab').onclick=openCompose;$('ccancel').onclick=closeCompose;$('cdim').onclick=closeCompose;
 addEventListener('keydown',e=>{if(e.key==='Escape')closeCompose()});
 $('ctext').addEventListener('input',cUpdate);$('cko').addEventListener('input',cUpdate);
@@ -1416,7 +1482,7 @@ $('cemo').addEventListener('click',e=>{const b=e.target.closest('[data-e]');if(!
 $('cpost').onclick=()=>{
   const txt=$('ctext').value.replace(/[{}|]/g,'').trim();if(!txt||txt.length>140)return;
   const ko=$('cko').value.trim(),ts=Date.now();
-  if(rctx){const {pi:rpi,par,to}=rctx,gopt=gOpt();myReplies.push({ts,pk:pkey(rpi),par,to,t:txt,ko});store.set('t900.myreplies',myReplies);store.set('t900.rdraft',{t:'',ko:''});
+  if(rctx){const {pi:rpi,par,to}=rctx,gopt=gOpt();myReplies.push(Object.assign({ts,pk:pkey(rpi),par,to,t:txt,ko},rctx.ctx?{ctx:rctx.ctx}:{}));store.set('t900.myreplies',myReplies);store.set('t900.rdraft',{t:'',ko:''});
     closeCompose();rctx=null;
     if(view==='post'&&curPost===rpi)refreshPost(rpi,'m'+ts);else{openPost(rpi);setTimeout(()=>refreshPost(rpi,'m'+ts),80)}
     GIGN=new Set();const gl=window.Grammar?Grammar.check(txt,gopt).filter(o=>o.type!=='hint'):[],gs=gl.filter(o=>o.type==='style').length;
@@ -1430,7 +1496,7 @@ $('cpost').onclick=()=>{
   GIGN=new Set();const gl=window.Grammar?Grammar.check(txt,gopt).filter(o=>o.type!=='hint'):[],gs=gl.filter(o=>o.type==='style').length,gi=gl.length;
   toast((found.length?`게시했어요 · 단어 ${found.length}개`:'게시했어요')+(gi?` · 고칠 곳 ${gi}개가 남아 있었어요${gs?` (스타일 ${gs}개)`:''}`:' · 문법 검사 통과 ✓'));
 };
-$('meav').textContent=initial(myName)||'나';$('meav').onclick=()=>openProfile(MY_ACC);
+$('meav').textContent=initial(myName)||'나';$('meav').onclick=()=>{myTab='posts';openProfile(MY_ACC)};
 
 // ---- 토익 / GRE 필터 ----
 const syncChips=()=>document.querySelectorAll('#chips button').forEach(b=>b.classList.toggle('on',b.dataset.m===mode));
